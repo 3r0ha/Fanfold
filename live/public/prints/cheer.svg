@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Heart relay</title>
+  <defs>
+    <path id="love" d="M0 158-145 16C-244-80-104-208 0-96 104-208 244-80 145 16Z"/>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#391a3d"/></pattern>
+  </defs>
+  <path d="M0 0h640v360H0z" fill="#ffb5ce"/>
+  <g transform="translate(320 166) rotate(-12)">
+    <use href="#love" transform="scale(2.1)" fill="#f05256"/><use href="#love" transform="scale(1.9)" fill="#ffb5ce"/><use href="#love" transform="scale(1.6)" fill="url(#mesh)"/>
+    <use href="#love" transform="scale(1.33)" fill="#391a3d"/><use href="#love" transform="scale(1.14)" fill="#ffb5ce"/><use href="#love" transform="scale(.97)" fill="#ee3648"/>
+    <use href="#love" transform="scale(.67)" fill="#ffbf90"/><use href="#love" transform="scale(.5)" fill="#391a3d"/><use href="#love" transform="scale(.28)" fill="#ff6681"/>
+  </g>
+</svg>

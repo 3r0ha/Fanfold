@@ -1,0 +1,36 @@
+.ff-guest-project {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.ff-guest-project figure {
+  margin: 0;
+}
+.ff-guest-project .ff-stage {
+  border-radius: 10px;
+}
+.ff-guest-project figcaption {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.ff-guest-project figcaption span {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ff-guest-project b {
+  color: var(--ink);
+}
+.ff-guest-project a {
+  color: var(--violet);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.ff-guest-project .ff-distribute {
+  flex-wrap: wrap;
+}
+.ff-guest-project .btn {
+  min-height: 44px;
+}

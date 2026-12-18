@@ -1,0 +1,57 @@
+# Overlay for live/compose.yml + live/compose.https.yml, separate from devnet.
+services:
+  pudge-bridge:
+    build: ./tools/fiber-pudge
+    network_mode: "container:${FANFOLD_FNN_CONTAINER:?Set the running Pudge receiver container name}"
+    environment:
+      FANFOLD_FNN_RPC_PORT: "${FANFOLD_FNN_RPC_PORT:-8227}"
+      FANFOLD_PUDGE_RECIPIENT: "${FANFOLD_PUDGE_RECIPIENT:?Set the verified Pudge recipient pubkey}"
+    init: true
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - pudge-handoff:/run/fiber
+      - pudge-history:/var/lib/fanfold
+    mem_limit: 192m
+    pids_limit: 64
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "/app/bridge.mjs", "health"]
+      interval: 15s
+      timeout: 7s
+      retries: 3
+      start_period: 8s
+    logging:
+      driver: local
+      options:
+        max-size: "2m"
+        max-file: "2"
+  web:
+    depends_on:
+      db:
+        condition: service_healthy
+      pudge-bridge:
+        condition: service_healthy
+    environment:
+      FANFOLD_ORIGIN: "${FANFOLD_PUBLIC_ORIGIN:?Set the public HTTPS origin}"
+      FANFOLD_PAYMENTS: "off"
+      FANFOLD_PARTNER_SANDBOX: "on"
+      FANFOLD_VIEWER_PAYER: "external"
+      FANFOLD_FIBER_NETWORK: pudge
+      FANFOLD_SANDBOX_ACCOUNTS: "${FANFOLD_SANDBOX_ACCOUNTS:?Set registered sponsor and creator handles}"
+      FANFOLD_DEVNET_FILE: /run/fiber/devnet.json
+      FIBER_RECIPIENT_PORT: "18222"
+    command: ["node", "--import", "/app/receiver.mjs", "live/server/index.ts"]
+    configs:
+      - source: pudge-web-adapter
+        target: /app/receiver.mjs
+    volumes:
+      - pudge-handoff:/run/fiber:ro
+volumes:
+  pudge-handoff:
+  pudge-history:
+configs:
+  pudge-web-adapter:
+    file: ./tools/fiber-sandbox/receiver.mjs

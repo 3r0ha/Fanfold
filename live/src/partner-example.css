@@ -1,0 +1,292 @@
+.pex {
+  color: var(--ink);
+  container: example / inline-size;
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: left;
+}
+.pex :where(h2, h3, p, figure) {
+  margin: 0;
+}
+.pex .pex-head {
+  margin-block: 8px 20px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.pex .pex-head h2 {
+  font-size: clamp(1.35rem, 3cqi, 1.75rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.pex .pex-head p,
+.pex :where(.pex-preview figcaption) span {
+  color: #5c566a;
+  font-size: 0.94rem;
+}
+.pex-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4cqi, 44px);
+}
+.pex-stream {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #292239;
+}
+.pex-stream img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pex-preview figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+.pex .pex-controls {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.pex .pex-controls h3 {
+  font-size: clamp(1.35rem, 3.1cqi, 1.95rem);
+  font-weight: 710;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pex .pex-controls p {
+  max-width: 47ch;
+  line-height: 1.5;
+}
+.pex-actions,
+.pex-next,
+.pex-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.pex .pex-actions .btn {
+  min-height: 44px;
+  white-space: normal;
+  padding-block: 8px;
+}
+.pex-next {
+  border-top: 1px solid var(--line);
+  padding-top: 4px;
+}
+.pex-next a,
+.pex-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #5334c2;
+  text-underline-offset: 3px;
+}
+.pex-next a:hover,
+.pex-link:hover {
+  text-decoration: underline;
+}
+.pex .pex-next .pex-link {
+  color: #5c566a;
+}
+.pex-require {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 4px;
+  cursor: pointer;
+  line-height: 1.45;
+}
+.pex-require input {
+  flex: none;
+  margin: 2px 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--violet);
+}
+.pex-compare fieldset,
+.pex-cases {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.pex-compare fieldset {
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.pex-compare button,
+.pex-cases button {
+  min-height: 44px;
+  font-size: 0.94rem;
+  font-weight: 630;
+  color: #5033bb;
+}
+.pex-compare button {
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.pex-compare button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--violet);
+}
+.pex-cases button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9381cb;
+}
+.pex-cases button:hover,
+.pex-compare button:hover {
+  color: #331782;
+  text-decoration-color: currentColor;
+}
+.pex-cases {
+  margin-block: -6px;
+}
+.pex-limits {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.pex .pex-result[data-met="false"] {
+  color: #962247;
+}
+.pex .pex-result {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #4732aa;
+}
+@container example (max-width: 684px) {
+  .pex-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pex .pex-controls {
+    gap: 10px;
+  }
+  .pex-preview figcaption {
+    margin-top: 8px;
+  }
+}
+@container example (max-width: 385px) {
+  .pex-actions .btn {
+    flex: 1 1 100%;
+  }
+  .pex-actions .pex-link {
+    margin-inline: auto;
+  }
+}
+.pex-cases button[aria-pressed="true"] {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+.pex-head .pex-link {
+  min-height: 36px;
+  margin-block: -6px;
+  margin-inline-start: auto;
+}
+@container example (max-width: 760px) {
+  .pex-head .pex-link {
+    margin: 0;
+  }
+}
+.pex .pex-invoice {
+  display: grid;
+  gap: 10px;
+}
+.pex .pex-invoice-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+.pex .pex-invoice-code code {
+  display: block;
+  max-height: 7.6em;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f1eff7;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.pex .pex-invoice-code .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.pex .pex-live {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-left: 4px solid #5b39df;
+  background: #f4f1ff;
+}
+.pex .pex-live[data-state="paid"] {
+  border-left-color: #2f8a4a;
+  background: #eef8f0;
+}
+.pex .pex-live[data-state="cancelled"] {
+  border-left-color: #a0485a;
+  background: #fbf0f2;
+}
+.pex .pex-live code {
+  font-size: 0.85em;
+}
+@container example (max-width: 560px) {
+  .pex .pex-invoice-code {
+    grid-template-columns: 1fr;
+  }
+}
+.pex-left {
+  align-self: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.pex-rpc {
+  margin-top: 10px;
+}
+.pex-rpc summary {
+  cursor: pointer;
+  color: #5033bb;
+  font-weight: 620;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.pex-rpc p {
+  margin: 4px 0 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.pex-rpc pre {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ecebf3;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 9.5em;
+  overflow: auto;
+}

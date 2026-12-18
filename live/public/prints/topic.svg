@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <title>Hot seat, two microphones and one question</title>
+  <defs>
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M8 0H0V8" stroke="#171733" stroke-width="3"/>
+    </pattern>
+    <g id="mic">
+      <path d="M-25 350-39 54h78L25 350Z" fill="#161730"/>
+      <circle r="78" fill="#161730"/><circle r="69" fill="currentColor"/><circle r="69" fill="url(#mesh)"/>
+      <path stroke="#161730" stroke-width="16" d="M-76-2H76"/><path stroke="currentColor" stroke-width="6" d="M-71-2H71M-38 95h76M-38 109h76"/>
+      <rect x="-10" y="145" width="20" height="52" rx="10" fill="currentColor"/>
+    </g>
+  </defs>
+  <path fill="#3661d4" d="M0 0h640v360H0z"/>
+  <path fill="#94cdec" d="M0 0h289L0 155zm640 0H460l180 214z"/>
+  <path fill="#141634" d="M175-16h340v145a80 80 0 0 1-80 80h-70l-67 70v-70h-42a80 80 0 0 1-81-80z"/>
+  <path fill="#ffacc5" d="M160-20h340v135a80 80 0 0 1-80 80h-70l-67 70v-70h-42a80 80 0 0 1-81-80z"/>
+  <path d="M286 60c4-49 95-51 93 0-1 35-49 24-49 59" stroke="#141634" stroke-width="27"/><circle cx="330" cy="151" r="16" fill="#141634"/>
+  <use href="#mic" transform="translate(132 202) rotate(37)" color="#ffe6aa"/>
+  <use href="#mic" transform="translate(500 202) rotate(-37)" color="#ffe6aa"/>
+</svg>

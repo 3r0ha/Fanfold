@@ -1,0 +1,102 @@
+.ci-reel {
+  margin-block: 8px;
+}
+.ci-reel h3 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  margin: 0 0 12px;
+}
+.ci-reel a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 62px;
+  padding: 10px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 610;
+}
+.ci-reel a:hover {
+  color: var(--violet);
+}
+.ci-reel a span {
+  display: grid;
+  flex: 1;
+}
+.ci-reel a small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 460;
+}
+.ci-reel svg:first-child {
+  fill: var(--violet);
+  stroke: var(--violet);
+}
+.ci-invite .pm-apply {
+  padding: 18px 0 8px;
+}
+.ci-pricing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.ci-pricing > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--dn-dim);
+}
+.ci-pricing strong {
+  color: var(--ink);
+  font-weight: 630;
+}
+.ci-pricing .pm-quiet,
+.ci-invite > .pm-link {
+  min-height: 44px;
+}
+.pm-choice {
+  border-bottom: 1px solid var(--line);
+}
+.pm-choice .pm-row {
+  border-bottom: 0;
+  padding-bottom: 9px;
+}
+.pm-choice > div,
+.pm-choice > small,
+.pm-choice > .pm-link {
+  display: block;
+  padding: 0 8px 16px 114px;
+}
+.pm-choice > .pm-link {
+  display: flex;
+}
+.pm-choice .pm-apply {
+  max-width: 520px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 8px 0;
+}
+.pm-paper select {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 10px;
+}
+@media (max-width: 780px) {
+  .pm-choice > div,
+  .pm-choice > small,
+  .pm-choice > .pm-link {
+    padding-left: 0;
+  }
+}

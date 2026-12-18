@@ -1,0 +1,28 @@
+.fwc-break {
+  position: absolute;
+  animation: fwc-pop 0.22s ease-out;
+  transition:
+    left 0.25s ease-out,
+    top 0.25s ease-out,
+    width 0.25s ease-out,
+    height 0.25s ease-out;
+}
+.fwc-break svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lime);
+  border-radius: clamp(4px, 0.5vw, 9px);
+}
+@keyframes fwc-pop {
+  from {
+    transform: translateX(-22px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fwc-break {
+    animation: none;
+    transition: none;
+  }
+}

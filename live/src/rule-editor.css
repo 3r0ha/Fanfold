@@ -1,0 +1,122 @@
+.fr-editor {
+  border-bottom: 1px solid var(--line);
+  padding-block-end: 9px;
+  overflow-wrap: anywhere;
+}
+.fr-editor summary {
+  cursor: pointer;
+  min-height: 34px;
+}
+.fr-editor > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+}
+.fr-editor > summary::-webkit-details-marker {
+  display: none;
+}
+.fr-editor > summary svg:last-child {
+  margin-inline-start: auto;
+}
+.fr-editor[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.fr-editor > summary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fr-content,
+.fr-stack {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fr-content {
+  gap: 15px;
+  padding-block: 4px 8px;
+}
+.fr-values,
+.fr-comparison,
+.fr-update {
+  display: grid;
+  gap: 5px;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 32% 31px;
+}
+.fr-head {
+  font-size: 12px;
+  color: var(--muted);
+}
+.fr-comparison {
+  grid-template-columns: minmax(0, 1fr) 60px 32%;
+}
+.fr-update {
+  grid-template-columns: minmax(0, 1fr) 96px 23% 31px;
+}
+.fr-update.fr-custom {
+  grid-template-columns: minmax(0, 1fr) 96px 31px;
+}
+.fr-editor .fi-action {
+  flex-shrink: 0;
+}
+.fr-editor .fi-icon:hover {
+  color: var(--fi-error);
+}
+.fr-editor .fi-pick select {
+  padding-inline: 7px 21px;
+}
+.fr-editor .fi-pick svg {
+  inset-inline-end: 6px;
+}
+.fr-editor .fi-field input[type="number"] {
+  appearance: textfield;
+  padding-inline: 7px;
+}
+.fr-editor input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+.fr-editor code,
+.fr-editor .fr-expression {
+  font:
+    500 12px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+}
+.fr-editor .fr-start {
+  justify-self: start;
+}
+.fr-hints {
+  display: block;
+}
+.fr-hints summary {
+  font-weight: 600;
+  min-height: 25px;
+  color: var(--violet);
+}
+.fr-hints code {
+  display: block;
+  margin-block: 4px;
+  background: var(--fi-soft);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+@container (max-width:345px) {
+  .fr-update:not(.fr-custom) {
+    grid-template-columns: minmax(0, 1fr) 84px 22% 30px;
+  }
+  .fr-editor .fi-pick select {
+    padding-inline-start: 5px;
+  }
+}
+@media (pointer: coarse) {
+  .fr-update:not(.fr-custom) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 31px;
+  }
+  .fr-update:not(.fr-custom) label:first-child {
+    grid-column: 1/-1;
+  }
+  .fr-editor summary {
+    min-height: 42px;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "network": "local Fiber devnet",
+  "chain": "0xd08223ed673580da52d42be8517dba5f47cafe051a40a5f6efe7e9ea510075a6",
+  "version": "0.10.1",
+  "payer": "02ce1bd0816d8aa7b01a8edda24ea216b8a50cd5f8cc9a363b4d795ba101cfd317",
+  "recipient": "03a0cac3a1e898041bf7bbb6ca0ef20166fe92d5046b27c0da89a8fd15dc59c787"
+}

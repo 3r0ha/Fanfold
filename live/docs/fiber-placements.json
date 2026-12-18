@@ -1,0 +1,34 @@
+{
+  "network": "local Fiber devnet",
+  "currency": "Fibd",
+  "amount": 1,
+  "durationMs": 5000,
+  "requiredMs": 3750,
+  "simulation": "Synthetic browser visibility, OBS streaming signals and video frames. Two separate Fiber nodes held the test payments. One hold was cancelled and the other settled. No broadcast or audience measurement.",
+  "runs": [
+    {
+      "hash": "0xc3d3962fc2e2870f03c48e1fd8284a16a72028c9d3ba0ffbcc924f7d477bc349",
+      "status": "cancelled",
+      "observedMs": 4815,
+      "streamMs": 4815,
+      "witnessMs": 0,
+      "invoice": "Cancelled",
+      "payment": "Failed",
+      "heldInvoice": "Received",
+      "heldPayment": "Inflight",
+      "createdAt": "2026-12-17T09:41:15.070Z"
+    },
+    {
+      "hash": "0xdb68b3b47d79ec62d938e10ca7114951e3a07388f5a1bf9c9811ef85d8468286",
+      "status": "paid",
+      "observedMs": 4748,
+      "streamMs": 4748,
+      "witnessMs": 4746,
+      "invoice": "Paid",
+      "payment": "Success",
+      "heldInvoice": "Received",
+      "heldPayment": "Inflight",
+      "createdAt": "2026-12-17T09:41:25.260Z"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Last life, two rooms and a key</title>
+  <defs>
+    <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h27v27H0z" fill="#6338be"/></pattern>
+    <path id="door" d="M0 0v-30h17v-44h37v-32h100v32h36v44h18V0"/>
+    <path id="steps" d="M0 0H44v36H88v36h44v36h44v36h44V395H0Z"/>
+    <path id="key" fill-rule="evenodd" d="M-84-30h16v-19h70v19h16v19h119v42h-25V15H92v14H70V11H18v19H2v19h-70V30h-16Zm23 8v44h37v-44Z"/>
+  </defs>
+  <path d="M0 0h640v360H0z" fill="#201336"/>
+  <path d="M0 0h640v360H0z" fill="url(#tiles)"/>
+  <g transform="translate(70 231) scale(2.4)" fill="#281447"><use href="#door"/><path d="M0-1h208v81H0Z"/></g>
+  <use href="#steps" fill="#100d25" y="103"/><use href="#steps" fill="#100d25" transform="translate(640 73) scale(-1 1)"/>
+  <path fill="#a8fecd" d="M0 102h45v36h44v36h44v36h44v36h44v9h-54v-36h-44v-36H79v-36H35v-36H0Zm640-30h-45v36h-44v36h-44v36h-44v36h-44v9h54v-36h44v-36h44v-36h44V81h35Z"/>
+  <g transform="translate(296 146) rotate(33) scale(1.25)"><use href="#key" y="14" fill="#e06b36"/><use href="#key" fill="#ffdf4d"/><path fill="#fffece" d="M-67-49H1v8h-68ZM18-11h119v6H18Z"/></g>
+  <path fill="#ef96cc" d="M294 345v-27h38v27zm92-227v-21h21v21zm-235 23v-13h13v13zm85 99v-17h17v17Z"/>
+</svg>

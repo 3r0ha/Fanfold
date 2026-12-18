@@ -1,0 +1,108 @@
+.control-review {
+  width: min(100% - 28px, 530px);
+  margin: clamp(24px, 8vh, 100px) auto 92px;
+  padding: clamp(20px, 5vw, 36px);
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.control-review header,
+.control-review footer,
+.cr-wait {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.control-review > header {
+  font-size: 14px;
+  font-weight: 550;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.control-review h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+  margin: 24px 0 16px;
+  text-wrap: balance;
+}
+.control-review h1 svg {
+  color: var(--violet);
+  margin-right: 12px;
+}
+.control-review > p {
+  margin: 18px 0;
+  color: #524e5e;
+}
+.control-review > p[role="alert"] {
+  color: #8e2a36;
+}
+.control-review small {
+  display: block;
+  color: #625e70;
+  font-size: 13px;
+}
+.cr-ticket,
+.cr-wait {
+  padding: 16px;
+  background: #f6f4fc;
+  border-radius: 12px;
+}
+.cr-ticket img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  margin: 12px 0;
+  object-fit: contain;
+}
+.cr-ticket header {
+  font-size: 17px;
+}
+.cr-ticket header span {
+  font-weight: 620;
+  color: #4e35bc;
+}
+.cr-ticket p {
+  margin: 8px 0 0;
+}
+.cr-ticket > div {
+  padding-top: 12px;
+  border-top: 1px solid #dedbe9;
+  margin-top: 12px;
+}
+.cr-ticket > div p {
+  font-size: 14px;
+  margin: 2px 0 0;
+}
+.cr-wait {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.cr-wait strong {
+  color: var(--violet);
+}
+.control-review footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+.control-review .btn {
+  min-height: 44px;
+  white-space: normal;
+}
+@media (max-width: 420px) {
+  .control-review footer .btn {
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .control-review footer .btn.primary {
+    flex: 2;
+  }
+}

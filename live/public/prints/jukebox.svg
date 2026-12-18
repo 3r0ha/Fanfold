@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <title>Record, slipmat and stylus</title>
+  <defs>
+    <g id="band" stroke="#7975bd" stroke-width="1.5"><circle r="200"/><circle r="193"/><circle r="186"/><circle r="179"/><circle r="172"/><circle r="165"/></g>
+    <g id="grooves"><use href="#band"/><use href="#band" transform="scale(.78)"/><use href="#band" transform="scale(.60)"/></g>
+    <clipPath id="wedge"><path d="M0 0-232-153-230 16ZM0 0l232 153V-16z"/></clipPath>
+  </defs>
+  <path fill="#f492bd" d="M0 0h640v360H0z"/>
+  <g transform="translate(216 193) rotate(-18)">
+    <circle r="240" fill="#ad9dfc"/><circle r="221" fill="#19132e"/>
+    <use href="#grooves"/>
+    <g clip-path="url(#wedge)"><circle r="212" fill="#3b2a7f"/><g stroke="#bca5fb" stroke-width="2.5"><circle r="195"/><circle r="187"/><circle r="179"/><circle r="170"/><circle r="153"/><circle r="145"/><circle r="137"/><circle r="129"/><circle r="117"/><circle r="109"/><circle r="101"/></g></g>
+    <circle r="82" fill="#e1fa76"/><path fill="#19132e" d="M-65 0a65 65 0 0 1 130 0H43a43 43 0 0 0-86 0Zm25 0a40 40 0 0 0 80 0H24a24 24 0 0 1-48 0Z"/><circle r="7" fill="#19132e"/>
+  </g>
+  <path d="M503 0h72v132h-72z" fill="#c5679c"/>
+  <circle cx="539" cy="57" r="55" fill="#19132e"/><circle cx="539" cy="57" r="34" fill="#faf6ea"/>
+  <path d="M539 57v98q0 17-18 25L368 251" stroke="#19132e" stroke-width="25" stroke-linecap="round"/>
+  <path d="M539 57v98q0 17-18 25L368 251" stroke="#faf6ea" stroke-width="11"/>
+  <g transform="translate(366 252) rotate(-25)">
+    <rect x="-45" y="-24" width="87" height="49" rx="6" fill="#19132e"/><path fill="#e1fa76" d="M-46-17H9v34h-55z"/>
+    <path stroke="#faf6ea" stroke-width="6" d="M23-13v26"/>
+  </g>
+  <path stroke="#19132e" stroke-width="6" d="M498 260h111M498 296h111M498 332h111"/><path stroke="#19132e" stroke-width="22" d="M566 245v30M521 281v30M589 317v30"/>
+</svg>

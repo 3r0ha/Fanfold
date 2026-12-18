@@ -1,0 +1,104 @@
+.ff-assist.control-review {
+  width: min(100% - 24px, 620px);
+  margin-top: clamp(12px, 5vh, 58px);
+}
+.ff-assist > header {
+  align-items: center;
+}
+.ff-assist > header bdi {
+  color: var(--violet);
+}
+.ff-assist dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 34%) 1fr;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  gap: 14px;
+  align-items: baseline;
+}
+.ff-assist dt {
+  font-size: 14px;
+  color: #625b6e;
+}
+.ff-assist dd {
+  margin: 0;
+  white-space: pre-wrap;
+  font-weight: 550;
+  min-width: 0;
+}
+.ff-assist .ar-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #231d30;
+  border-radius: 12px;
+}
+.ff-assist .ar-image {
+  display: block;
+  max-height: 210px;
+  width: 100%;
+  object-fit: contain;
+  background: #f6f4f1;
+  border-radius: 10px;
+}
+.ff-assist > details,
+.ff-assist > select {
+  margin: 10px 0;
+  width: 100%;
+}
+.ff-assist > details > summary {
+  cursor: pointer;
+  padding: 9px 0;
+  font-weight: 600;
+}
+.ff-assist pre,
+.ff-assist .ar-page {
+  overflow: auto;
+  max-height: 65vh;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ff-assist pre {
+  padding: 10px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.ff-assist .ar-permission {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ff-assist > footer .btn {
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .ff-assist > footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ff-assist > header .ff-word {
+    font-size: 19px;
+  }
+}
+
+.ff-assist .ar-scrub {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ff-assist .ar-scrub input {
+  flex: 1;
+  min-width: 56px;
+  width: 100%;
+  padding: 0;
+  accent-color: var(--violet);
+  cursor: ew-resize;
+}
+.ff-assist .ar-scrub output {
+  white-space: nowrap;
+}

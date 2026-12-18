@@ -1,0 +1,21 @@
+.ff-feed-note {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f0edfc;
+  color: #38287d;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ff-feed-note[data-wait="true"] {
+  color: #77284b;
+  background: #fff0f6;
+}
+.ff-feed-note strong {
+  font-weight: 680;
+}
+.ff-feed-note p {
+  margin: 3px 0 0;
+  color: inherit;
+}

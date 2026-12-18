@@ -1,0 +1,51 @@
+.pd-artwork {
+  border-top: 1px solid var(--pd-edge);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pd-artwork summary {
+  cursor: pointer;
+  font-weight: 630;
+  line-height: 1.4;
+  padding-block: 13px;
+}
+.pd-artwork a {
+  color: var(--pd-focus);
+  text-decoration: underline;
+}
+.pd-artwork .btn {
+  min-height: 44px;
+  height: auto;
+  padding: 8px;
+  white-space: normal;
+}
+.pd-art-preview {
+  position: relative;
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-image: radial-gradient(#ffffff33 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.pd-art-layers label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pd-art-layers i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px #17162326;
+}
+.pd-form .pd-art-layers input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: none;
+  accent-color: var(--pd-focus);
+}

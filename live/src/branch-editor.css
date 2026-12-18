@@ -1,0 +1,156 @@
+.ff-edit-form.ff-fork {
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.ff-fork-top,
+.ff-fork-bottom,
+.ff-fork-extra,
+.ff-fork-late span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ff-fork-top,
+.ff-fork-bottom {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ff-fork-top b,
+.ff-fork p b {
+  color: var(--ink);
+}
+.ff-fork-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 8px;
+}
+.ff-fork-fields input[type="number"] {
+  width: 93px;
+}
+.ff-fork-fields label:last-child input {
+  width: 77px;
+}
+.ff-fork-routes {
+  display: grid;
+  gap: 9px;
+  border-left: 2px solid #c2b5fe;
+  padding-left: 16px;
+  margin-left: 3px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ff-fork-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.25fr) auto;
+  align-items: center;
+  column-gap: 6px;
+}
+.ff-fork-pair:not(.ff-fork-keys)::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  width: 17px;
+  border-top: 2px solid #c2b5fe;
+}
+.ff-fork-routes:has(.icon-btn) .ff-fork-pair {
+  grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.25fr) 35px;
+}
+.ff-fork-pair > svg,
+.ff-fork-extra {
+  color: var(--violet);
+}
+.ff-fork-keys {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ff-fork-keys span + span {
+  grid-column: 3;
+}
+.ff-fork-extra {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 36px;
+}
+.ff-fork-extra:hover {
+  text-decoration: underline;
+}
+.ff-fork-late span,
+.ff-fork-late > svg {
+  font-size: 13px;
+  color: #934c63;
+  font-weight: 600;
+}
+.ff-fork-pair.ff-fork-late::before {
+  border-top: 2px dashed #c9849f;
+}
+.ff-fork .ff-fork-wheel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.ff-fork-wheel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--violet);
+}
+.ff-edit-form p.ff-block-error,
+.ff-fork p[role="alert"] {
+  color: #a63d54;
+}
+.ff-fork-bottom {
+  justify-content: space-between;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  margin-bottom: -12px;
+}
+.ff-fork-bottom .btn {
+  min-height: 42px;
+}
+@media (max-width: 520px) {
+  .ff-fork-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ff-fork-fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .ff-fork-fields label input[type="number"] {
+    width: 100%;
+  }
+  .ff-fork-routes {
+    padding-left: 10px;
+    margin-left: 1px;
+  }
+  .ff-fork-pair:not(.ff-fork-keys)::before {
+    width: 11px;
+  }
+  .ff-fork-pair {
+    column-gap: 3px;
+  }
+  .ff-fork .ff-fork-pair :is(input, select) {
+    padding: 10px 6px;
+  }
+  .ff-fork .ff-fork-pair select {
+    text-overflow: ellipsis;
+  }
+  .ff-fork-pair .icon-btn {
+    min-height: 42px;
+  }
+  .ff-fork-late span {
+    gap: 4px;
+  }
+  .ff-fork :is(input, select) {
+    font-size: 16px;
+  }
+  .ff-fork-bottom .btn {
+    padding: 0 10px;
+  }
+}

@@ -1,0 +1,110 @@
+.ct-terms {
+  container: terms / inline-size;
+}
+.ct-terms details {
+  border-top: 1px solid var(--line);
+}
+.ct-terms summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  min-height: 48px;
+  align-items: center;
+  padding-block: 7px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 610;
+}
+.ct-terms summary::-webkit-details-marker {
+  display: none;
+}
+.ct-terms summary span {
+  color: var(--violet);
+  font-weight: 520;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-terms summary span[data-empty="true"] {
+  color: var(--muted);
+  font-weight: 450;
+}
+.ct-terms details[open] summary svg {
+  transform: rotate(180deg);
+}
+.ct-terms summary:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .ct-terms summary:hover {
+    color: var(--violet);
+  }
+}
+.ct-body,
+.ct-rates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.ct-body {
+  padding-bottom: 16px;
+}
+.ct-rates:empty {
+  display: none;
+}
+.ct-line,
+.ct-add,
+.ct-rate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+.ct-rate {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: minmax(0, 1fr) 92px 92px 44px;
+}
+.ct-rate p {
+  grid-column: 1 / -1;
+}
+.ct-rate + .ct-rate {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ct-body .btn,
+.ct-body .icon-btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+.ct-line {
+  margin-block: -6px;
+  align-items: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ct-line + .ct-line {
+  border-top: 1px solid var(--line);
+}
+.ct-body input:disabled {
+  color: var(--muted);
+  background-color: var(--dn-wash);
+}
+@container terms (max-width: 420px) {
+  .ct-rate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  }
+  .ct-format {
+    grid-column: 1 / 3;
+  }
+  .ct-rate .icon-btn {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@container terms (max-width: 360px) {
+  .ct-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

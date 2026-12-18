@@ -1,0 +1,230 @@
+.ff-host-setup .ff-room-body {
+  grid-template-columns: minmax(0, 1.65fr) minmax(365px, 1fr);
+}
+
+.ff-host-setup h1,
+.ff-host-setup h2 {
+  letter-spacing: -0.035em;
+}
+.ff-host-setup h2 {
+  font-size: 22px;
+}
+.ff-host-setup :is(.btn, .icon-btn, select) {
+  min-height: 44px;
+}
+.ff-host-setup .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.ff-host-tools,
+.ff-host-preview-info,
+.ff-host-preview-info :is(a, p),
+.ff-host-check-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ff-host-setup .ff-room-transport {
+  padding: 2px 6px 2px 16px;
+  gap: 4px;
+}
+.ff-host-setup .ff-room-transport .icon-btn {
+  width: 44px;
+}
+.ff-host-my-alert {
+  font-weight: 650;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--lime);
+}
+.ff-host-my-alert:hover {
+  text-decoration: underline;
+}
+.ff-host-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.ff-host-preview-info {
+  padding-top: 6px;
+  gap: 2px 20px;
+}
+.ff-host-preview-info p {
+  flex: 1 1 230px;
+  flex-wrap: nowrap;
+  font-size: 14px;
+  color: var(--ink);
+  padding-block: 8px;
+}
+.ff-host-preview-info p svg {
+  color: var(--violet);
+}
+.ff-host-preview-info a,
+.ff-host-controls p a {
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--violet);
+  gap: 4px;
+  min-height: 44px;
+}
+.ff-host-setup :is(.ff-host-preview-info a, .ff-host-controls p a):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ff-host-controls {
+  min-width: 0;
+}
+.ff-host-controls p {
+  font-size: 14px;
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+.ff-host-controls strong {
+  font-weight: 640;
+}
+.ff-host-intro {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-bottom: 20px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ff-host-source {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.ff-host-source p {
+  width: 100%;
+}
+.ff-host-source .ff-room-local {
+  font-size: 13px;
+}
+.ff-host-source strong {
+  color: var(--ink);
+}
+.ff-host-setup .ff-obs-check {
+  padding-block: 0;
+  border-top: 1px solid var(--line);
+}
+.ff-host-setup .ff-host-source + .ff-obs-check {
+  border-top: 0;
+}
+.ff-host-setup .ff-obs-check summary {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding-block: 8px;
+}
+.ff-host-setup .ff-obs-check summary::-webkit-details-marker {
+  display: none;
+}
+.ff-host-setup .ff-obs-check summary::after {
+  content: "";
+  margin: 0 5px 3px auto;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+}
+.ff-host-setup .ff-obs-check[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: -2px;
+}
+.ff-host-setup .ff-obs-check summary:hover {
+  color: var(--violet);
+}
+.ff-host-setup .ff-obs-check summary span {
+  margin: 0;
+  font-size: 13px;
+}
+.ff-host-setup .ff-obs-check[open] {
+  padding-bottom: 14px;
+}
+.ff-host-setup .ff-obs-check summary + p {
+  margin: 0;
+}
+.ff-host-output {
+  padding-block: 10px 16px;
+  border-top: 1px solid var(--line);
+}
+.ff-host-setup .ff-auto-donations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.ff-host-output .ff-donation-output label {
+  justify-content: space-between;
+  width: 100%;
+}
+.ff-host-output .ff-donation-output select {
+  font-weight: 540;
+}
+.ff-host-output .ff-auto-donations > small {
+  padding: 0 0 0 48px;
+}
+.ff-host-output p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.ff-host-setup .ff-host-check-line {
+  gap: 10px 16px;
+}
+.ff-host-setup .ff-host-check-line p {
+  margin: 0;
+  flex: 1 1 180px;
+}
+.ff-host-setup .ff-host-check-line [role="alert"] {
+  flex-basis: 100%;
+}
+.ff-host-check-line + .ff-host-sample {
+  margin-top: 14px;
+}
+.ff-host-setup .ff-host-sample p {
+  font-size: 13px;
+}
+.ff-host-setup .ff-host-check [role="status"]:empty {
+  margin: 0;
+}
+.ff-host-media .ff-host-tools {
+  margin-top: 10px;
+}
+@media (min-width: 821px) and (min-height: 690px) {
+  .ff-host-setup .ff-room-monitor {
+    position: sticky;
+    top: 18px;
+  }
+}
+@media (max-width: 820px) {
+  .ff-host-setup .ff-room-top {
+    gap: 10px;
+  }
+  .ff-host-setup .ff-room-body {
+    gap: 12px;
+  }
+  .ff-host-setup .ff-room-monitor {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ff-host-setup .ff-host-preview-info p {
+    flex-basis: 160px;
+  }
+  .ff-host-setup .ff-host-tools .btn {
+    padding-inline: 10px;
+  }
+  .ff-host-setup .ff-donation-output select {
+    font-size: 16px;
+  }
+}

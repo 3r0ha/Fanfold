@@ -1,0 +1,373 @@
+.pdk,
+.pdk-rows {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.pdk ::selection,
+.pdk-rows ::selection {
+  color: var(--ink);
+  background: #e0d9fc;
+}
+.pdk .pm-heading h1 {
+  letter-spacing: -0.035em;
+}
+.pdk :is(button, select, .pm-primary, .pm-link, .pm-quiet) {
+  min-height: 44px;
+}
+.pdk :is(fieldset, dl, p, h2, dd) {
+  margin: 0;
+}
+.pdk fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.pdk-top,
+.pdk-bar,
+.pdk-campaign > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.pdk .pdk-roles {
+  background: #eae8f0;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 2px;
+}
+.pdk-roles button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  gap: 8px;
+  color: #595365;
+  border-radius: 9px;
+  font-weight: 625;
+  line-height: 1.15;
+}
+.pdk-roles button:where(:hover) {
+  color: var(--ink);
+}
+.pdk-roles button[aria-pressed="true"] {
+  background: #251c3b;
+  color: #faf9ff;
+}
+.pdk-roles :where(button) span {
+  font-size: 13px;
+  color: #5431c0;
+}
+.pdk-roles :where(button[aria-pressed="true"]) span {
+  color: var(--lime);
+}
+.pdk-balance {
+  display: flex;
+  gap: 12px clamp(20px, 3vw, 40px);
+  flex-wrap: wrap;
+}
+.pdk-balance dt {
+  color: #595365;
+  font-size: 14px;
+}
+.pdk-balance dd {
+  font-size: 16px;
+  font-weight: 680;
+}
+.pdk .pdk-note {
+  max-width: 72ch;
+  margin-top: 12px;
+  color: #5b5568;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pdk-bar {
+  margin-block: 28px 14px;
+  gap: 12px;
+}
+.pdk-bar fieldset {
+  gap: clamp(16px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.pdk-bar button {
+  font-weight: 605;
+  color: #5b5568;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+}
+.pdk-bar button:hover {
+  color: var(--ink);
+}
+.pdk-bar button[aria-pressed="true"] {
+  color: #5030bf;
+  border-color: var(--violet);
+}
+.pdk-tools {
+  display: flex;
+  gap: 10px;
+  max-width: 100%;
+}
+.pdk-tools select {
+  max-width: 224px;
+  min-width: 0;
+  font-size: 14px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #cbc8d4;
+  border-radius: 9px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.pdk-open {
+  min-height: 44px;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  width: fit-content;
+}
+.pdk-open input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--violet);
+}
+.pdk .pdk-empty {
+  padding-block: 28px;
+  color: #595365;
+  max-width: 66ch;
+  line-height: 1.5;
+}
+.pdk-calendar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.pdk-calendar p {
+  flex: 1 1 32ch;
+  max-width: 72ch;
+  color: #5b5568;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pdk-calendar [role="alert"] {
+  color: #a42b43;
+}
+.pdk .pdk-day {
+  font-size: 19px;
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.02em;
+}
+.pdk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+  container: bookings / inline-size;
+}
+.pdk-rows > li {
+  border-block-end: 1px solid var(--line);
+}
+.pdk-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 35%) 110px 18px;
+  gap: 16px;
+  padding: 20px 10px;
+}
+.pdk-row[data-urgent="true"] {
+  background: #eeebfc;
+}
+.pdk-row:hover,
+.pdk-row:focus-visible {
+  background: #e9e5fa;
+}
+.pdk-identity,
+.pdk-progress {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pdk-row strong {
+  font-weight: 665;
+  letter-spacing: -0.015em;
+}
+.pdk-identity > strong {
+  font-size: 17px;
+}
+.pdk-identity > span,
+.pdk-progress > span {
+  color: #5c556b;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.pdk-identity .pm-fit {
+  margin-top: 5px;
+}
+.pdk-identity .pdk-unread {
+  font-weight: 640;
+  color: #5030bf;
+}
+.pdk-progress strong[data-action="true"],
+.pdk-row > svg,
+.pdk-group > summary strong {
+  color: #5030bf;
+}
+.pdk-price {
+  text-align: end;
+}
+.pdk-report {
+  margin-inline: 10px;
+}
+.pdk-report > summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding-block: 12px;
+  color: #5030bf;
+  font-weight: 595;
+  font-size: 14px;
+}
+.pdk-report > summary:where(:hover),
+.pdk-campaign h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pdk-report[open] {
+  margin-bottom: 16px;
+}
+.pdk-report > p,
+.pdk-campaign > p,
+.pdk-campaign header p {
+  max-width: 66ch;
+  color: #5b5568;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pdk-campaign {
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.pdk-campaign h2 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+.pdk-campaign > :is(dl, details, p) {
+  margin-top: 14px;
+}
+.pdk-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  padding: 12px;
+  min-height: 44px;
+  background: #eeedf4;
+  border-radius: 9px;
+  list-style: none;
+  font-weight: 600;
+}
+.pdk-group > summary::-webkit-details-marker {
+  display: none;
+}
+.pdk-group > summary:hover {
+  background: #e5e2ef;
+}
+.pdk-group > summary svg {
+  margin-inline-start: auto;
+}
+.pdk-group[open] > summary svg {
+  transform: rotate(180deg);
+}
+.pdk-group > .pdk-rows {
+  border: 0;
+}
+@container bookings (width < 700px) {
+  .pdk-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 17px 6px;
+  }
+  .pdk-price {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+  .pdk-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-inline-end: 24px;
+  }
+  .pdk-row > svg {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+@container bookings (width < 395px) {
+  .pdk-identity {
+    grid-column: 1 / -1;
+  }
+  .pdk-price {
+    grid-row: 2;
+  }
+  .pdk-progress {
+    grid-column: 1;
+    min-height: 46px;
+    align-content: start;
+    padding-inline-end: 0;
+  }
+  .pdk-row > svg {
+    align-self: end;
+  }
+}
+@media (max-width: 560px) {
+  .pdk fieldset,
+  .pdk-tools {
+    width: 100%;
+  }
+  .pdk-roles button {
+    flex: 1;
+    flex-direction: column;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .pdk-balance {
+    width: 100%;
+    justify-content: space-between;
+    column-gap: 10px;
+  }
+  .pdk-balance dd {
+    font-size: 14px;
+  }
+  .pdk-tools {
+    flex-wrap: wrap;
+  }
+  .pdk-tools select {
+    flex: 1 1 154px;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .pdk-bar fieldset {
+    gap: 0 16px;
+  }
+  .pdk .pm-heading {
+    margin-bottom: 16px;
+  }
+  .pdk-bar {
+    margin-top: 14px;
+  }
+}

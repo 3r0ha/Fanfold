@@ -1,0 +1,11 @@
+**
+!scripts/
+scripts/*
+!scripts/fiber_nodes.py
+!live/
+live/*
+!live/tools/
+live/tools/*
+!live/tools/fiber-sandbox/
+live/tools/fiber-sandbox/*
+!live/tools/fiber-sandbox/sandbox.py

@@ -1,0 +1,22 @@
+{
+  "Public brief": {
+    "placement": "free",
+    "status": "complete",
+    "startedAt": "2026-12-14T17:23:15.361Z",
+    "firstVisibleAt": "2026-12-14T17:23:18.515Z",
+    "seconds": 12,
+    "observedMs": 11766,
+    "streamMs": 0,
+    "measurement": "Host or the browser overlay reports visible time. These readings cannot verify audience reach or confirm what viewers saw."
+  },
+  "Private invitation": {
+    "placement": "free",
+    "status": "complete",
+    "startedAt": "2026-12-14T17:32:34.155Z",
+    "firstVisibleAt": "2026-12-14T17:32:37.292Z",
+    "seconds": 5,
+    "observedMs": 4750,
+    "streamMs": 0,
+    "measurement": "Host or the browser overlay reports visible time. These readings cannot verify audience reach or confirm what viewers saw."
+  }
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <title>Night roast, a cup and saucer</title>
+  <defs>
+    <pattern id="tile" width="118" height="118" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+      <path d="M0 0h59v59H0ZM59 59h59v59H59Z" fill="#190f24"/>
+    </pattern>
+    <path id="leaf" d="M0 0C11-31 60-27 58-48Q98-19 0 0" fill="#ffebbc"/>
+  </defs>
+  <path fill="#412039" d="M0 0h640v360H0z"/><path d="M0 0h640v360H0z" fill="url(#tile)"/>
+  <g transform="translate(331 187) rotate(27)">
+    <circle r="200" fill="#ea6945"/><circle r="179" fill="#ffac74"/><circle r="154" fill="#fa8048"/>
+    <rect x="91" y="-20" width="101" height="59" rx="30" fill="#582937"/>
+    <circle cx="-10" cy="18" r="129" fill="#582937"/>
+    <rect x="97" y="-27" width="101" height="54" rx="27" fill="#ffedbc"/>
+    <circle r="127" fill="#ffedbc"/><circle r="114" fill="#351b27"/><circle r="101" fill="#a64927"/><circle r="88" fill="#d87241"/>
+    <g transform="translate(0 67)">
+      <use href="#leaf"/><use href="#leaf" transform="scale(-1 1)"/>
+      <use href="#leaf" transform="translate(0 -25) scale(.96)"/><use href="#leaf" transform="translate(0 -25) scale(-.96 .96)"/>
+      <use href="#leaf" transform="translate(0 -50) scale(.73)"/><use href="#leaf" transform="translate(0 -50) scale(-.73 .73)"/>
+      <path fill="#ffebbc" d="M0-68c-10-19-41-16-33-43q7-19 33-5 25-14 33 5C41-84 10-87 0-68M0 12l-4-86 8-4Z"/>
+    </g>
+  </g>
+  <path d="M37 360 142 154" stroke="#c7d7e5" stroke-width="19"/><ellipse cx="143" cy="152" rx="32" ry="53" transform="rotate(26 143 152)" fill="#c7d7e5"/>
+  <ellipse cx="145" cy="145" rx="22" ry="35" transform="rotate(26 145 145)" fill="#778294"/>
+</svg>

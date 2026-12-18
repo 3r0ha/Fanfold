@@ -1,0 +1,21 @@
+.ff-room .ff-obs-check {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 12px;
+  min-width: 0;
+  font-size: 14px;
+}
+.ff-obs-check summary {
+  cursor: pointer;
+  font-weight: 640;
+}
+.ff-obs-check summary span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--violet);
+}
+.ff-room .ff-obs-check p {
+  margin-block-start: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+}

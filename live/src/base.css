@@ -1,0 +1,171 @@
+:root {
+  --font: "Archivo Variable", Arial, sans-serif;
+  --ink: #1b1924;
+  --paper: #f7f7f6;
+  --muted: #696774;
+  --line: #dfdfe3;
+  --violet: #6144de;
+  --lime: #dcfa65;
+  font: 15px/1.35 var(--font);
+  color: var(--ink);
+  background: transparent;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #7854fa;
+  outline-offset: 3px;
+}
+svg.lucide {
+  flex-shrink: 0;
+}
+.btn,
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 7px;
+  min-height: 37px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  background: white;
+  color: var(--ink);
+  transition:
+    background 0.16s,
+    box-shadow 0.16s,
+    transform 0.12s;
+}
+.icon-btn {
+  width: 35px;
+  min-height: 35px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #575362;
+}
+.btn:hover:not(:disabled),
+.icon-btn:hover:not(:disabled) {
+  background: #f1eff6;
+}
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn.primary {
+  background: var(--ink);
+  border-color: transparent;
+  color: white;
+}
+.btn.primary:hover:not(:disabled) {
+  background: #383449;
+}
+.btn.accent {
+  background: var(--violet);
+  border-color: transparent;
+  color: white;
+}
+.btn.accent:hover:not(:disabled) {
+  background: #5536c9;
+}
+.ff-stage {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #27253b url("/theater.svg") center/cover no-repeat;
+  color: #fff;
+}
+.ff-stage[data-scenario="clear"] {
+  background: repeating-conic-gradient(#d5d4db 0% 25%, #efeff1 0% 50%) 0 0/20px
+    20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:after,
+  *:before {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root:has(.main-bar) {
+  background: var(--paper);
+}
+.ff-mark {
+  display: block;
+  flex: none;
+}
+.ff-print {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff-stage[data-scenario]:not([data-scenario="clear"]) {
+  background-color: var(--backdrop, #27253b);
+}
+.ff-stage[data-scenario="trick"] {
+  --backdrop: #203675;
+}
+.ff-stage[data-scenario="jukebox"] {
+  --backdrop: #49234b;
+}
+.ff-stage[data-scenario="wheel"] {
+  --backdrop: #542633;
+}
+.ff-stage[data-scenario="brew"] {
+  --backdrop: #1d2341;
+}
+.ff-stage[data-scenario="tempo"] {
+  --backdrop: #323077;
+}
+.ff-stage[data-scenario="draw"] {
+  --backdrop: #173c55;
+}
+.ff-stage[data-scenario="loot"] {
+  --backdrop: #341459;
+}
+.ff-stage[data-scenario="cheer"] {
+  --backdrop: #512334;
+}
+.ff-stage[data-scenario="menu"] {
+  --backdrop: #432536;
+}
+.ff-stage[data-scenario="topic"] {
+  --backdrop: #162952;
+}

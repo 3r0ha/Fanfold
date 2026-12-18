@@ -1,0 +1,28 @@
+# Overlay for a separate, pre-provisioned Fanfold installation. Base file
+# must be live/compose.yml. Only the receiver handoff reaches the web process.
+services:
+  web:
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FANFOLD_ORIGIN: "${FANFOLD_PUBLIC_ORIGIN:?Set an exact HTTPS origin}"
+      FANFOLD_PAYMENTS: "off"
+      FANFOLD_PARTNER_SANDBOX: "on"
+      FANFOLD_VIEWER_PAYER: "external"
+      FANFOLD_SANDBOX_ACCOUNTS: "${FANFOLD_SANDBOX_ACCOUNTS:?Set verified sponsor and creator handles}"
+      FANFOLD_DEVNET_FILE: /run/fiber/devnet.json
+      FIBER_RECIPIENT_PORT: "18222"
+    command: ["node", "--import", "/app/receiver.mjs", "live/server/index.ts"]
+    configs:
+      - source: receiver_bridge
+        target: /app/receiver.mjs
+    volumes:
+      - receiver:/run/fiber:ro
+volumes:
+  receiver:
+    external: true
+    name: "${FANFOLD_RECEIVER_VOLUME:-fanfold-fiber-sandbox_receiver}"
+configs:
+  receiver_bridge:
+    file: ./tools/fiber-sandbox/receiver.mjs

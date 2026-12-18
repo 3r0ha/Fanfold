@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Tap battle at the frog pond</title>
+  <defs>
+    <pattern id="eq" width="13" height="13" patternUnits="userSpaceOnUse"><path fill="#d2ff63" d="M1 1h11v9H1Z"/></pattern>
+    <g id="ear">
+      <path d="M-78-7v-42q0-67 78-67" stroke="#15172f" stroke-width="16" fill="none"/>
+      <circle r="75" fill="#12172c"/><circle r="60" fill="#f3eece"/>
+      <circle cx="13" cy="5" r="37" fill="#15172f"/><circle cx="29" cy="-7" r="11" fill="#f3eece"/>
+      <rect x="-112" y="-3" width="54" height="108" rx="26" fill="#12172c"/><rect x="-101" y="12" width="16" height="78" rx="8" fill="#9379ff"/>
+    </g>
+    <path id="bar" d="M0 360V181h30v179h9V103h30v257h9V218h30v142h9V64h30v296z"/>
+  </defs>
+  <path fill="#5249cd" d="M0 0h640v360H0z"/>
+  <circle fill="#a089fc" cx="320" cy="235" r="277"/>
+  <g fill="url(#eq)"><use href="#bar" x="-14"/><use href="#bar" transform="translate(658 -26) scale(-1 1.17)"/></g>
+  <path d="M127 166V139C127-3 513-3 513 139v27" stroke="#12172c" stroke-width="23" fill="none"/>
+  <ellipse cx="320" cy="287" rx="181" ry="172" fill="#12172c"/>
+  <ellipse cx="320" cy="288" rx="168" ry="158" fill="#d2ff63"/>
+  <use href="#ear" transform="translate(220 153)"/>
+  <use href="#ear" transform="translate(420 153) scale(-1 1)"/>
+  <path d="M214 244q106 29 212 0c-27 111-185 111-212 0" fill="#12172c"/>
+  <path d="M268 298q52-42 104 0c-24 19-80 19-104 0" fill="#ff7880"/>
+  <path stroke="#12172c" stroke-width="9" stroke-linecap="round" d="M307 206v8m26-8v8"/>
+</svg>

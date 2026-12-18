@@ -1,0 +1,75 @@
+# One Fanfold receiver on public CKB Testnet Pudge. It opens a public channel
+# to a Nervos relay, so any testnet Fiber node can pay its invoices.
+name: fanfold-pudge-public
+services:
+  receiver:
+    image: fanfold-pudge-fnn:0.10.1
+    pull_policy: never
+    platform: linux/amd64
+    init: true
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+    environment:
+      RUST_LOG: warn
+      TOKIO_WORKER_THREADS: "2"
+      RAYON_NUM_THREADS: "2"
+    cpus: 0.8
+    mem_limit: 768m
+    pids_limit: 192
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python3", "/app/relays.py", "health"]
+      interval: 20s
+      timeout: 12s
+      start_period: 180s
+      retries: 4
+    logging:
+      driver: local
+      options: {max-size: "3m", max-file: "2"}
+    volumes:
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/receiver/state"
+        target: /state
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/receiver/passphrase"
+        target: /run/secrets/passphrase
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./config.yml
+        target: /app/config.yml
+        read_only: true
+      - type: bind
+        source: ./relays.py
+        target: /app/relays.py
+        read_only: true
+  relays:
+    image: fanfold-pudge-fnn:0.10.1
+    pull_policy: never
+    platform: linux/amd64
+    network_mode: "service:receiver"
+    depends_on: [receiver]
+    init: true
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    entrypoint: ["python3", "-u", "/app/relays.py"]
+    cpus: 0.1
+    mem_limit: 48m
+    pids_limit: 16
+    logging:
+      driver: local
+      options: {max-size: "1m", max-file: "2"}
+    volumes:
+      - type: bind
+        source: ./relays.py
+        target: /app/relays.py
+        read_only: true

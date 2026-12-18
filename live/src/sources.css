@@ -1,0 +1,35 @@
+.ff-screen-setup {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background: var(--paper);
+}
+.ff-screen-setup section {
+  max-width: 368px;
+}
+.ff-screen-setup h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.ff-screen-setup p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.ff-screen-setup p + p,
+.ff-screen-setup small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ff-screen-setup .btn {
+  margin: 12px 0;
+  min-height: 44px;
+  padding-inline: 17px;
+}
+.ff-screen-setup svg {
+  color: var(--lime);
+}
+.ff-screen-setup small {
+  display: block;
+}

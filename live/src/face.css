@@ -1,0 +1,117 @@
+.ff-face {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: 560 13px/1.26 var(--font);
+}
+.ff-face-viewport {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  container-type: size;
+  background: #201d29;
+  border-radius: 12px;
+}
+.ff-face-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.ff-face-frame > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.ff-face-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 42px;
+}
+.ff-face-tools button,
+.ff-face-camera {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 580;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: white;
+  height: 32px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.ff-face-notice {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  gap: 10px;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #161426de;
+  color: white;
+  font-size: 12px;
+  pointer-events: none;
+}
+.ff-face-notice button {
+  color: var(--lime);
+  pointer-events: auto;
+}
+.ff-face-tools button:not(:disabled):hover {
+  background: #f4f3fc;
+}
+.ff-face[data-output="true"] {
+  position: fixed;
+  inset: 0;
+}
+.ff-face[data-output="true"] .ff-face-viewport {
+  background: transparent;
+  height: 100%;
+  border-radius: 0;
+}
+.ff-face-start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+}
+.ff-face-start .ff-face-camera {
+  background: var(--ink);
+  border: none;
+  color: white;
+  height: 44px;
+  font-size: 15px;
+  padding-inline: 18px;
+}
+.ff-face-start p {
+  margin: 0;
+  padding: 7px;
+  text-align: center;
+  background: white;
+  border-radius: 7px;
+}
+.ff-face-stop {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 16px;
+  opacity: 0;
+}
+.ff-face-stop:is(:hover, :focus-within) {
+  opacity: 1;
+}

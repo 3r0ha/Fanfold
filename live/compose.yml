@@ -1,0 +1,91 @@
+name: fanfold
+services:
+  db:
+    image: postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+    environment:
+      POSTGRES_DB: fanfold
+    # The only transport is a private Unix socket. Initialization requires
+    # a bootstrap password. Administrative access always uses OS peer auth.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        export POSTGRES_PASSWORD="$$(head -c 36 /dev/urandom | base64)"
+        exec /usr/local/bin/docker-entrypoint.sh postgres -c listen_addresses= -c hba_file=/etc/fanfold-hba.conf
+    configs:
+      - source: hba
+        target: /etc/fanfold-hba.conf
+      - source: init
+        target: /docker-entrypoint-initdb.d/10-fanfold.sql
+    network_mode: none
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          test "$$(cat /proc/1/comm)" = postgres &&
+          psql -h /var/run/postgresql -U fanfold -d fanfold -Atqc 'SELECT 1' | grep -qx 1
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 45s
+  web:
+    build:
+      context: ..
+      dockerfile: live/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://fanfold@localhost/fanfold?host=/var/run/postgresql
+      FANFOLD_PORT: "4320"
+      FANFOLD_BIND: "0.0.0.0"
+      FANFOLD_ORIGIN: "http://127.0.0.1:${FANFOLD_HTTP_PORT:-4330}"
+      FANFOLD_PAYMENTS: "off"
+      FANFOLD_CONTACT_EMAIL: "${FANFOLD_CONTACT_EMAIL:-}"
+      FANFOLD_KICK_CLIENT_ID: "${FANFOLD_KICK_CLIENT_ID:-}"
+      FANFOLD_KICK_CLIENT_SECRET: "${FANFOLD_KICK_CLIENT_SECRET:-}"
+      FANFOLD_GOOGLE_CLIENT_ID: "${FANFOLD_GOOGLE_CLIENT_ID:-}"
+      FANFOLD_GOOGLE_CLIENT_SECRET: "${FANFOLD_GOOGLE_CLIENT_SECRET:-}"
+      FANFOLD_TWITCH_CLIENT_ID: "${FANFOLD_TWITCH_CLIENT_ID:-}"
+      FANFOLD_TWITCH_CLIENT_SECRET: "${FANFOLD_TWITCH_CLIENT_SECRET:-}"
+    ports:
+      - "127.0.0.1:${FANFOLD_HTTP_PORT:-4330}:4320"
+    volumes:
+      - socket:/var/run/postgresql:ro
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          require('node:http').get('http://127.0.0.1:4320/api/health',
+          {headers:{host:new URL(process.env.FANFOLD_ORIGIN).host}},
+          r=>{r.resume();process.exitCode=r.statusCode===200?0:1})
+          .on('error',()=>process.exit(1))
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 8s
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    stop_grace_period: 30s
+volumes:
+  data:
+  socket:
+configs:
+  hba:
+    content: |
+      local all postgres peer
+      local fanfold fanfold trust
+  init:
+    content: |
+      CREATE ROLE fanfold LOGIN;
+      GRANT USAGE, CREATE ON SCHEMA public TO fanfold;

@@ -1,0 +1,261 @@
+.ff-launch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 4px clamp(16px, 4vw, 24px) 24px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ff-launch h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 690;
+  letter-spacing: -0.025em;
+}
+.ff-launch p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ff-launch strong,
+.ff-launch legend,
+.ff-launch label {
+  font-weight: 640;
+}
+.ff-launch-length,
+.ff-launch-checks summary,
+.ff-launch-edits {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+}
+.ff-launch-length {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 580;
+  margin-top: 5px;
+}
+.ff-launch-length button,
+.ff-launch-edits button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--violet);
+  font-weight: 640;
+  text-align: left;
+}
+.ff-launch-length button {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.ff-launch-length button:hover,
+.ff-launch-edits button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff-launch-checks {
+  margin-top: 6px;
+}
+.ff-launch-checks summary {
+  justify-content: space-between;
+  min-height: 38px;
+  font-weight: 640;
+  color: var(--violet);
+  cursor: pointer;
+  list-style: none;
+}
+.ff-launch-checks summary::-webkit-details-marker {
+  display: none;
+}
+.ff-launch-checks[open] summary svg {
+  transform: rotate(180deg);
+}
+.ff-launch-checks ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--line);
+}
+.ff-launch-checks li + li {
+  margin-top: 9px;
+}
+.ff-launch-edits {
+  flex-wrap: wrap;
+}
+.ff-launch-obs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 9px;
+  cursor: pointer;
+}
+.ff-launch-obs input {
+  accent-color: var(--violet);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.ff-launch-obs small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-weight: 440;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ff-launch fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.ff-launch legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.ff-launch-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 12px;
+  padding: 4px;
+  background: #f0eff3;
+}
+.ff-launch-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  position: relative;
+  min-height: 40px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.ff-launch-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.ff-launch-numbers {
+  display: flex;
+  gap: 18px;
+}
+.ff-launch-numbers label {
+  display: grid;
+  align-content: space-between;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.ff-launch-options label:has(:checked) {
+  color: var(--violet);
+  background: white;
+  box-shadow: 0 1px 5px #23193a20;
+}
+.ff-launch-options label:has(:focus-visible) {
+  outline: 2px solid var(--violet);
+}
+.ff-launch-options label:has(:disabled) {
+  opacity: 0.48;
+  cursor: default;
+}
+.ff-launch .ff-launch-payments {
+  margin-top: 9px;
+}
+.ff-launch-payments button {
+  color: var(--violet);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff-launch-numbers label:first-child {
+  flex: 1.55;
+}
+.ff-launch-numbers input {
+  font: inherit;
+  font-size: 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  min-width: 0;
+  width: 100%;
+  outline-color: var(--violet);
+}
+.ff-launch-condition {
+  display: grid;
+  grid-template-columns: 17px 1fr;
+  gap: 9px;
+  padding-block: 15px;
+  border-block: 1px solid var(--line);
+}
+.ff-launch-condition svg {
+  color: var(--violet);
+  margin-top: 1px;
+}
+.ff-launch-scene {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 5px 0;
+}
+.ff-launch-scene span:last-child {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: max-content;
+  text-align: right;
+}
+.ff-launch [role="alert"] {
+  color: #96263f;
+}
+.ff-launch a {
+  text-decoration: underline;
+  color: inherit;
+}
+.ff-launch .btn {
+  min-height: 46px;
+}
+@media (max-width: 420px) {
+  .ff-launch-length button,
+  .ff-launch-checks summary,
+  .ff-launch-edits button {
+    min-height: 44px;
+  }
+  .ff-launch-scene {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .ff-launch-options label {
+    font-size: 13px;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 54px;
+  }
+}
+.ff-launch-menu {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr);
+  gap: 9px;
+}
+.ff-launch-menu > svg {
+  color: var(--violet);
+}
+.ff-launch-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: 4px 8px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 630;
+  margin: 7px 0 0;
+}
+.ff-launch-menu li + li::before {
+  content: "/";
+  color: #90899e;
+  margin-right: 8px;
+}

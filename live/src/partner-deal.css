@@ -1,0 +1,480 @@
+.pdeal-deal {
+  --dn-ink: var(--ink);
+  --dn-dim: var(--muted);
+  --dn-line: var(--line);
+  --dn-wash: #e8e5f3;
+  --dn-small: 10px;
+  --dn-paper: white;
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.pdeal-deal :where(h1, h2, h3, p, ol) {
+  margin: 0;
+}
+.pdeal-deal h1 {
+  font-size: clamp(1.9rem, 4.8vw, 3.3rem);
+  font-weight: 740;
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+.pdeal-deal h2 {
+  font-size: 1.32rem;
+  font-weight: 690;
+  letter-spacing: -0.023em;
+  line-height: 1.22;
+}
+.pdeal-deal h3 {
+  font-size: 1rem;
+}
+.pdeal-deal header {
+  margin: 12px 0 clamp(20px, 3vw, 34px);
+}
+.pdeal-deal header p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+.pdeal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+.pdeal-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+  align-content: start;
+}
+.pdeal-action {
+  padding: clamp(16px, 2.3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.pdeal-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 9px;
+  color: var(--muted);
+}
+.pdeal-rate strong {
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.22;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.pdeal-rate + p {
+  margin-top: -9px;
+}
+.pdeal-action h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: 4px;
+}
+.pdeal-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.pdeal-offer small,
+.pdeal-history small,
+.pdeal-explain {
+  color: var(--muted);
+  font-size: 0.91rem;
+}
+.pdeal-explain b {
+  color: var(--ink);
+}
+.pdeal-explain p + p {
+  margin-top: 6px;
+}
+.pdeal-offer p {
+  width: 100%;
+  font-weight: 470;
+}
+.pdeal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.pdeal-deal .btn {
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  padding-block: 10px;
+}
+.pdeal-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 630;
+  font-size: 0.95rem;
+  color: var(--violet);
+  text-underline-offset: 3px;
+}
+.pdeal-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+.pdeal-actions .pdeal-link {
+  color: var(--muted);
+}
+.pdeal-confirm {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.pdeal-confirm label {
+  display: grid;
+  gap: 6px;
+  font-weight: 610;
+}
+.pdeal-form input,
+.pdeal-form select,
+.pdeal-form textarea,
+.pdeal-confirm input,
+.pdeal-invoice textarea {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #a8a4b6;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 450;
+  background: white;
+}
+.pdeal-confirm input[type="number"] {
+  max-width: 11em;
+}
+.pdeal-invoice textarea {
+  resize: vertical;
+  font-family: monospace;
+}
+.pdeal-invoice code {
+  display: block;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  user-select: all;
+}
+.pdeal-deal [role="alert"] {
+  color: #a12540;
+}
+.pdeal-clock {
+  color: var(--violet);
+  font-weight: 590;
+}
+.pdeal-clock b {
+  margin-left: 8px;
+}
+.pdeal-deal summary {
+  font-size: 1.04rem;
+  font-weight: 640;
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.pdeal-deal summary span {
+  font-size: 0.9rem;
+  font-weight: 540;
+  color: var(--muted);
+  display: inline-block;
+  margin-left: 8px;
+}
+.pdeal-deal summary:hover {
+  color: var(--violet);
+}
+.pdeal-history ol {
+  list-style: none;
+  padding: 0;
+}
+.pdeal-history li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.pdeal-history li p {
+  margin-top: 6px;
+}
+.pdeal-profile,
+.pdeal-history {
+  border-top: 1px solid var(--line);
+}
+.pdeal-profile p + p {
+  margin-top: 4px;
+  font-size: 0.93rem;
+}
+.pdeal-profile[open] {
+  padding-bottom: 24px;
+}
+.pdeal-creative {
+  padding: 10px 0;
+}
+.pdeal-creative .dn-ad {
+  display: grid;
+  margin: 0;
+  gap: 8px;
+}
+.pdeal-creative .dn-ad fieldset {
+  min-width: 0;
+  border: none;
+  margin: 0;
+}
+.pdeal-creative .dn-ad-backdrops {
+  padding: 0;
+}
+.pdeal-creative .dn-ad button[aria-pressed="true"] {
+  background: var(--dn-paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.pdeal-creative .dn-ad .ff-stage {
+  border-radius: var(--dn-small);
+  overflow: hidden;
+}
+.pdeal-creative .dn-ad figcaption,
+.pdeal-creative > small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.pdeal-action .dn-ad-report {
+  display: grid;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.pdeal-action .dn-ad-actions {
+  justify-content: start;
+}
+.pdeal-measurement {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.pdeal-measurement dl,
+.pdeal-measurement dd {
+  margin: 0;
+}
+.pdeal-measurement dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 4px 0;
+}
+.pdeal-measurement dt {
+  color: var(--muted);
+}
+.pdeal-measurement dd {
+  font-weight: 610;
+}
+.pdeal-source summary {
+  cursor: pointer;
+  padding-block: 12px;
+  color: var(--muted);
+}
+.pdeal-source[open] {
+  width: 100%;
+}
+.pdeal-source textarea {
+  width: 100%;
+  padding: 12px;
+  font: 0.875rem/1.5 monospace;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+.pdeal-evidence {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.pdeal-evidence summary {
+  cursor: pointer;
+  color: var(--violet);
+  padding-block: 12px;
+  font-weight: 630;
+}
+.pdeal-evidence summary:hover {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.pdeal-links,
+.pdeal-compose,
+.pdeal-chat li > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.pdeal-conversation {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  scrollbar-color: var(--muted) var(--paper);
+  caret-color: var(--violet);
+}
+.pdeal-conversation ::selection {
+  color: white;
+  background-color: var(--violet);
+}
+.pdeal-slot,
+.pdeal-discussion,
+.pdeal-form,
+.pdeal-form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.pdeal-slot,
+.pdeal-discussion {
+  padding: 18px 0 22px;
+}
+.pdeal-slot {
+  border-bottom: 1px solid var(--line);
+}
+.pdeal-slot [aria-live] p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 5px 0;
+}
+.pdeal-slot [aria-live]:empty,
+.pdeal-discussion [aria-live]:empty {
+  display: none;
+}
+.pdeal-form label {
+  font-weight: 610;
+  gap: 5px;
+}
+.pdeal-form :is(input, select, textarea) {
+  min-height: 44px;
+  font-family: inherit;
+}
+.pdeal-form textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 4.5rem;
+  max-height: 13rem;
+}
+.pdeal-form :is(input, select, textarea):enabled:hover {
+  border-color: var(--muted);
+}
+.pdeal-form[aria-busy="true"] :disabled {
+  cursor: wait;
+}
+.pdeal-form :is(input, select, textarea):disabled {
+  background: var(--paper);
+}
+.pdeal-compose {
+  align-items: center;
+}
+.pdeal-compose small,
+.pdeal-chat time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.pdeal-chat {
+  padding: 0;
+  list-style: none;
+}
+.pdeal-chat li {
+  padding: 8px 0;
+}
+.pdeal-chat li + li {
+  border-top: 1px solid var(--line);
+}
+.pdeal-chat li > div {
+  margin-bottom: 3px;
+}
+.pdeal-ready {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-block: 4px;
+  color: var(--violet);
+}
+.pdeal-ready [role="timer"] {
+  font-weight: 680;
+}
+.pdeal-new {
+  margin-left: 10px;
+  font-size: 0.88rem;
+  color: var(--violet);
+}
+.pdeal-discussion {
+  scroll-margin-block-start: 5rem;
+}
+.pdeal-discussion:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+.pdeal-discussion:focus:not(:focus-visible) {
+  outline: none;
+}
+@media (max-width: 780px) {
+  .pdeal-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pdeal-left {
+    display: contents;
+  }
+  .pdeal-action {
+    order: -3;
+  }
+  .pdeal-conversation {
+    order: -1;
+  }
+  .pdeal-creative {
+    order: -2;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 430px) {
+  .pdeal-actions > .btn {
+    flex: 1 1 auto;
+  }
+  .pdeal-actions .pdeal-link {
+    margin-inline: auto;
+  }
+  .pdeal-action .dn-ad-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .pdeal-deal
+    :is(
+      .pdeal-actions,
+      .pdeal-invoice,
+      .pdeal-confirm,
+      .pdeal-conversation,
+      .pdeal-link,
+      .pdeal-history,
+      .pdeal-profile,
+      .pdeal-audience,
+      .pdeal-creative,
+      .dn-ad-actions
+    ) {
+    display: none;
+  }
+  .pdeal-layout {
+    display: block;
+  }
+  .pdeal-action {
+    padding: 0;
+    border: none;
+  }
+  .pdeal-action .dn-ad-report {
+    gap: 4pt;
+  }
+}

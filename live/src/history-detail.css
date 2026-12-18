@@ -1,0 +1,127 @@
+.fh-detail {
+  width: min(840px, 100%);
+  margin: clamp(14px, 4vw, 46px) auto 90px;
+  padding-inline: clamp(8px, 3vw, 24px);
+}
+.fh-detail > h1 {
+  margin: 0 0 16px;
+  font-size: clamp(25px, 4vw, 34px);
+  letter-spacing: -0.045em;
+  font-weight: 720;
+}
+.fh-detail .ff-history {
+  background: white;
+  padding-block: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.ff-history > header,
+.fh-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.ff-history > header > .fh-tools {
+  margin-left: auto;
+}
+.ff-history > header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 36px;
+  color: var(--violet);
+  font-weight: 580;
+}
+.ff-history > header a:hover {
+  text-decoration: underline;
+}
+.fh-title time {
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.fh-result[data-outcome="paid"] b {
+  color: #167447;
+}
+.fh-result:is([data-outcome="unverified"], [data-outcome="partial"]) b,
+.fh-body [role="alert"] {
+  color: #a52a44;
+}
+.fh-body code {
+  user-select: all;
+}
+.fh-body .dn-ad-evidence {
+  --dn-wash: var(--paper);
+  --dn-line: var(--line);
+  --dn-small: 16px;
+}
+.fh-coverage > div {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) 8ch 4.8ch;
+}
+.fh-coverage .fh-missing {
+  grid-column: 2 / -1;
+  color: var(--muted);
+}
+.fh-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fh-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 10px;
+}
+.fh-filters input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.fh-filters label,
+.fh-filters select {
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.fh-filters label:focus-within {
+  outline: 2px solid var(--violet);
+}
+.fh-filters select {
+  padding-inline: 10px;
+}
+@media (max-width: 530px) {
+  .fh-body .dn-ad-evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fh-filters {
+    grid-template-columns: 1fr;
+    font-size: 16px;
+  }
+  .fh-filters label,
+  .fh-filters select,
+  .ff-history .btn {
+    min-height: 44px;
+  }
+  .fh-coverage > div {
+    grid-template-columns: minmax(0, 1fr) 8ch 4.8ch;
+    row-gap: 0;
+  }
+  .fh-coverage > div > span:first-child {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .fh-coverage .fh-missing {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+  .fh-detail .fh-body {
+    padding-bottom: 4px;
+  }
+}

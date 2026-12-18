@@ -1,0 +1,125 @@
+.ff-history {
+  padding: 0 clamp(14px, 4vw, 24px) 20px;
+  line-height: 1.45;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ff-history > header,
+.ff-history summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ff-history > header {
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.ff-history > header,
+.fh-note,
+.fh-receipt p,
+.fh-title span,
+.fh-result span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ff-history details {
+  border-top: 1px solid var(--line);
+}
+.ff-history summary {
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.ff-history summary::-webkit-details-marker {
+  display: none;
+}
+.ff-history summary:focus-visible {
+  outline: 2px solid var(--violet);
+}
+.ff-history summary svg {
+  flex: none;
+}
+.ff-history details[open] summary svg {
+  transform: rotate(180deg);
+}
+.fh-title,
+.fh-result {
+  display: grid;
+  gap: 2px;
+}
+.fh-title {
+  flex: 1;
+  min-width: 0;
+}
+.fh-title strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.ff-history summary:hover strong {
+  color: var(--violet);
+}
+.fh-result {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fh-body {
+  display: grid;
+  gap: 10px;
+  padding: 2px 0 20px;
+}
+.fh-body p {
+  margin: 0;
+}
+.fh-body b {
+  margin-right: 4px;
+}
+.fh-coverage {
+  display: grid;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.fh-coverage > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) 8ch 4.8ch;
+  align-items: center;
+  gap: 8px;
+}
+.fh-coverage meter {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--violet);
+}
+.fh-coverage span:last-of-type {
+  text-align: right;
+}
+.fh-coverage svg {
+  color: #167447;
+  justify-self: center;
+}
+.fh-coverage small {
+  color: #a52a44;
+  font-weight: 600;
+}
+.fh-body .btn {
+  justify-self: start;
+}
+.fh-receipt {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 12px;
+}
+.fh-hash {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.fh-hash code {
+  user-select: all;
+}
+.fh-hash span {
+  grid-column: 1/-1;
+  color: var(--violet);
+}

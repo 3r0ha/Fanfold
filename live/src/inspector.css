@@ -1,0 +1,662 @@
+.ff-inspector {
+  --fi-soft: #f6f6f8;
+  --fi-active: #efedff;
+  --fi-error: #af3146;
+  color: var(--ink);
+  background: white;
+  font: 500 13px / 1.35 var(--font);
+  text-align: left;
+  min-width: 0;
+  container-type: inline-size;
+}
+.ff-inspector :where(button, select, input, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.ff-inspector :where(button, select, input[type="color"]) {
+  cursor: pointer;
+}
+.ff-inspector :disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+.fi-tabs {
+  display: flex;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  gap: 20px;
+  padding-inline: 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.fi-tabs button,
+.fi-action,
+.fi-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+.fi-tabs button {
+  position: relative;
+  min-height: 44px;
+}
+.fi-tabs span,
+.fi-line :where(strong) span {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.fi-tabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--violet);
+}
+.fi-body,
+.fi-group,
+.fi-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.fi-body {
+  padding: 16px 16px 24px;
+}
+.fi-body p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 450;
+}
+.fi-body .fi-alert,
+.fi-body .fi-remove {
+  color: var(--fi-error);
+}
+.fi-body strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 14px;
+}
+.fi-line :where(strong) span {
+  margin-inline-start: 5px;
+}
+.fi-line,
+.fi-row,
+.fi-sound,
+.fi-route,
+.fi-fallback {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.fi-line {
+  justify-content: space-between;
+}
+.fi-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.fi-line .fi-field,
+.fi-row > *,
+.fi-route .fi-field,
+.fi-sound .fi-field,
+.fi-fallback .fi-field {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.fi-row,
+.fi-sound {
+  align-items: end;
+}
+.fi-row .fi-time {
+  flex: 0 0 30%;
+}
+.fi-row .fi-points {
+  flex: 0 0 26%;
+}
+.fi-sound {
+  gap: 5px;
+}
+.fi-field > span:where(:first-child:not(.fi-pick)),
+.fi-fallback > span {
+  color: #54525e;
+  font-size: 12px;
+  font-weight: 570;
+}
+.fi-field :where(input:not([type="color"]), textarea, select),
+.fi-color {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  display: block;
+  min-height: 35px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 2px #1e183806;
+}
+.fi-field :is(input, textarea):invalid,
+.fi-field input[aria-invalid="true"] {
+  border-color: var(--fi-error);
+}
+.fi-field textarea {
+  resize: vertical;
+  line-height: 1.45;
+  min-height: 56px;
+  max-height: 160px;
+}
+.fi-pick,
+.fi-num {
+  position: relative;
+  display: block;
+}
+.fi-pick select {
+  padding-inline-end: 26px;
+  text-overflow: ellipsis;
+}
+.fi-pick svg,
+.fi-num > span {
+  position: absolute;
+  inset-inline-end: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.fi-num input {
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+.fi-num input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.fi-num:has(> span) input {
+  padding-inline-end: 32px;
+}
+.fi-color {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fi-field :where(input:not([type="color"]), textarea, select):hover,
+.fi-color:hover {
+  border-color: #b9b7c3;
+}
+.fi-color input[type="text"] {
+  min-height: 0;
+  flex: 1;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+.fi-color input[type="color"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.fi-color input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.fi-color input::-webkit-color-swatch {
+  border: 1px solid #18142830;
+  border-radius: 5px;
+}
+.fi-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 35px;
+  border-radius: 8px;
+}
+.fi-sound .fi-icon {
+  background: var(--fi-soft);
+}
+.fi-action,
+.fi-add {
+  min-height: 30px;
+  font-size: 12px;
+  gap: 4px;
+  color: var(--violet);
+  border-radius: 5px;
+}
+.fi-add {
+  position: relative;
+}
+.fi-action:hover:enabled,
+.fi-add:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fi-group {
+  gap: 10px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.fi-path {
+  padding: 10px;
+  gap: 8px;
+  background: var(--fi-soft);
+  border-radius: 11px;
+}
+.fi-path .fi-row {
+  gap: 6px;
+}
+.fi-route {
+  padding-inline-start: 4px;
+  color: var(--muted);
+}
+.fi-add select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.fi-layer .fi-line {
+  gap: 3px;
+}
+.fi-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.fi-tokens button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 4px 5px;
+  font-size: 11px;
+  background: var(--fi-soft);
+  border-radius: 4px;
+}
+.fi-stack {
+  display: grid;
+  gap: 1px;
+}
+.fi-stack-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.fi-stack-row > button:first-child {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 18px 16px 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.fi-tabs button:hover,
+.fi-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.fi-icon:hover:enabled {
+  background: #e8e7ed;
+}
+.fi-stack button:hover,
+.fi-tokens button:hover {
+  background: var(--fi-soft);
+  color: var(--violet);
+}
+.fi-stack button[aria-pressed="true"] {
+  background: var(--fi-active);
+  color: var(--violet);
+}
+.fi-stack b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 550;
+}
+.fi-stack img,
+.fi-stack i {
+  object-fit: cover;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid #18142830;
+}
+.fi-stack span {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: capitalize;
+  font-variant-numeric: tabular-nums;
+}
+.ff-inspector :where(button, input, textarea, select):focus-visible,
+.fi-add:focus-within {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+@container (max-width: 330px) {
+  .fi-body {
+    padding-inline: 10px;
+  }
+  .fi-row {
+    gap: 7px;
+  }
+  .fi-layer .fi-icon {
+    flex-basis: 28px;
+    width: 28px;
+  }
+  .fi-tokens {
+    gap: 2px;
+  }
+  .fi-tokens button {
+    padding-inline: 3px;
+  }
+  .fi-field input {
+    padding-inline-start: 7px;
+  }
+}
+@media (pointer: coarse) {
+  .fi-field :where(input:not([type="color"]), select, textarea) {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .fi-add,
+  .fi-action,
+  .fi-icon,
+  .fi-stack button {
+    min-height: 42px;
+  }
+  .fi-tokens button {
+    min-height: 32px;
+  }
+}
+.fi-narration {
+  margin-block-start: -8px;
+}
+.fi-narration .fi-line {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.fi-narration label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 7px;
+  font-weight: 570;
+  cursor: pointer;
+}
+.fi-narration input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--violet);
+  cursor: pointer;
+  margin: 0;
+}
+.fi-narration p:not(:empty) {
+  padding: 2px 0 0 23px;
+}
+@media (pointer: coarse) {
+  .fi-narration label {
+    min-height: 42px;
+  }
+}
+.fi-type {
+  border-block: 1px solid var(--line);
+}
+.fi-type summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 640;
+}
+.fi-type summary:focus-visible {
+  outline: 2px solid var(--violet);
+}
+.fi-type summary::-webkit-details-marker {
+  display: none;
+}
+.fi-type summary span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: right;
+}
+.fi-type[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.fi-type-body {
+  display: grid;
+  padding: 0 0 12px;
+  gap: 10px;
+}
+.fi-type .fi-action {
+  min-height: 35px;
+}
+.fi-flags .fi-action {
+  padding-inline: 8px;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 590;
+}
+.fi-flags .fi-action[aria-pressed="true"] {
+  background: var(--fi-active);
+  color: var(--violet);
+}
+.fi-image-asset {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+}
+.fi-image-asset img {
+  width: 48px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--fi-soft);
+}
+.fi-image-asset button {
+  margin-left: auto;
+}
+.fi-image-dialog {
+  border: none;
+  width: min(440px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 20px;
+  border-radius: 18px;
+  color: var(--ink);
+  font: 500 14px / 1.4 var(--font);
+}
+.fi-image-dialog::backdrop {
+  background: #1b19245c;
+  backdrop-filter: blur(4px);
+}
+.fi-image-dialog h2 {
+  font: 690 20px / 1.25 var(--font);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.fi-image-dialog .btn {
+  width: 100%;
+  font-weight: 600;
+  margin-top: 16px;
+  min-height: 42px;
+}
+.fi-file {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 145px;
+  padding: 14px;
+  margin: 16px 0;
+  position: relative;
+  border: 1px dashed #bbb5c9;
+  background: var(--fi-soft);
+  border-radius: 12px;
+  color: var(--violet);
+  font-weight: 640;
+}
+.fi-file:hover {
+  background: var(--fi-active);
+  border-color: var(--violet);
+}
+.fi-file:focus-within {
+  outline: 2px solid var(--violet);
+}
+.fi-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.fi-file small {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 450;
+  color: var(--muted);
+}
+.fi-file canvas {
+  width: 100%;
+  height: clamp(120px, 24dvh, 230px);
+  object-fit: contain;
+  background: repeating-conic-gradient(#e1dfea 0% 25%, #efeff1 0% 50%) 0 0 /
+    18px 18px;
+  border-radius: 8px;
+}
+.fi-rights {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  margin: 10px 0 6px;
+}
+.fi-rights input {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 1px 0 0;
+  accent-color: var(--violet);
+}
+.fi-rights + p {
+  margin-inline-start: 25px;
+}
+.fi-swatches {
+  display: flex;
+  gap: 3px;
+  margin-block: -4px;
+  flex-wrap: wrap;
+}
+.fi-swatches button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.fi-swatches button span {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #1b192422;
+  border-radius: 6px;
+}
+.fi-swatches button:hover {
+  background: var(--fi-soft);
+}
+.fi-swatches button[aria-pressed="true"] span {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .fi-swatches button {
+    height: 40px;
+  }
+}
+.fi-masks {
+  min-height: 46px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+  background: var(--fi-active);
+  border-radius: 9px;
+  padding: 8px 11px;
+}
+.fi-masks:hover {
+  background: #e5e0ff;
+}
+.fi-masks svg,
+.fi-masks span {
+  color: var(--violet);
+}
+.fi-masks span {
+  font-size: 12px;
+  margin-left: auto;
+}
+.fi-palette-tabs {
+  display: flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--fi-soft);
+}
+.fi-palette-tabs button {
+  flex: 1;
+  padding: 7px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 580;
+}
+.fi-palette-tabs [aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #1b19241a;
+}
+.fi-palette .fi-color i {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #1b192422;
+}
+.fi-palette .fi-swatches {
+  max-height: 142px;
+  overflow: auto;
+}
+.fi-palette .btn {
+  font-weight: 620;
+}

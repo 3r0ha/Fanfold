@@ -1,0 +1,33 @@
+{
+  "network": "local Fiber devnet",
+  "currency": "Fibd",
+  "amount": 1,
+  "durationMs": 30000,
+  "requiredMs": 22500,
+  "runs": [
+    {
+      "id": "96fe6807-32d0-4023-bbb1-5f130f1984e8",
+      "observedMs": 22273,
+      "obsMs": 22273,
+      "streamMs": 0,
+      "obsAudio": "ended",
+      "hash": "0xda47f5f53e62d24e52e858fa91fbc3db7bcc8e854db1295303275f7163976939",
+      "status": "cancelled",
+      "invoice": "Cancelled",
+      "payment": "Failed",
+      "createdAt": "2026-12-13T19:48:52.523Z"
+    },
+    {
+      "id": "c25772be-76f3-4e63-b766-aa742c6f5dfb",
+      "observedMs": 29749,
+      "obsMs": 29749,
+      "streamMs": 0,
+      "obsAudio": "ended",
+      "hash": "0x7b316e84ffeeb20275f45ca05157cf0b69139a06065408f12b6ba0c5472c5164",
+      "status": "paid",
+      "invoice": "Paid",
+      "payment": "Success",
+      "createdAt": "2026-12-13T19:49:45.159Z"
+    }
+  ]
+}

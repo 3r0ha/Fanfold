@@ -1,0 +1,137 @@
+.ff-guide {
+  padding: 2px clamp(16px, 4vw, 24px) 20px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ff-guide h3 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  margin: 0 0 14px;
+}
+.ff-guide p,
+.ff-guide footer {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ff-guide ol {
+  margin: 0 0 20px;
+  list-style: none;
+  padding: 0;
+  counter-reset: ff-guide-step;
+}
+.ff-guide li {
+  padding: 0 0 14px 40px;
+  position: relative;
+  counter-increment: ff-guide-step;
+}
+.ff-guide li:last-child {
+  padding-bottom: 0;
+}
+.ff-guide li::before {
+  content: counter(ff-guide-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  font-weight: 720;
+  line-height: 28px;
+  background: var(--lime);
+  color: var(--ink);
+  text-align: center;
+  border-radius: 50%;
+}
+.ff-guide li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 31px;
+  bottom: 3px;
+  border-left: 1px solid var(--line);
+}
+.ff-guide button,
+.ff-guide summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 640;
+  text-align: left;
+  letter-spacing: -0.018em;
+}
+.ff-guide button {
+  min-height: 30px;
+  color: var(--violet);
+  padding: 0;
+}
+.ff-guide a {
+  color: var(--violet);
+  text-underline-offset: 3px;
+  font-weight: 570;
+}
+.ff-guide details p + p,
+.ff-guide details button {
+  margin-top: 8px;
+}
+.ff-guide button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff-guide svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ff-guide details {
+  border-top: 1px solid var(--line);
+}
+.ff-guide summary {
+  gap: 11px;
+  padding: 13px 0;
+  list-style: none;
+}
+.ff-guide summary:hover,
+.ff-guide details[open] summary {
+  color: var(--violet);
+}
+.ff-guide summary::-webkit-details-marker {
+  display: none;
+}
+.ff-guide summary svg {
+  width: 18px;
+  height: 18px;
+}
+.ff-guide summary svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.ff-guide details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ff-guide details[open] {
+  padding-bottom: 12px;
+}
+.ff-guide details input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.ff-guide code {
+  color: var(--ink);
+  font-size: 0.96em;
+}
+.ff-guide footer {
+  font-size: 13px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}

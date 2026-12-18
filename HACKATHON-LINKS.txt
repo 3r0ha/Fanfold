@@ -1,0 +1,59 @@
+Show Me the Use Case — Fiber Network Product Hackathon
+Source index, 14 December 2026
+
+Event brief, judging, submissions, eligibility and deadline
+https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371
+
+Registration notice, quest requirements, market validation and AI guidance
+https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/9
+https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371/10
+
+CKBoost campaign and submission forms
+https://ckboost.netlify.app/campaign/0x279c0e333974713deec12ddb210bb787ae07ae54b884cbc141d26fe9f03ca450
+
+Hackathon developer guides linked in the announcement
+https://github.com/RetricSu/fiber-hackathon-docs
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/README.md
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/resources.md
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/onboarding.md
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/tutorials/hosted-lsp.md
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/tutorials/fiber-game.md
+https://raw.githubusercontent.com/RetricSu/fiber-hackathon-docs/master/tutorials/fiber-l402.md
+
+Fiber documentation and examples linked by the organizers
+https://www.fiber.world/docs
+https://www.fiber.world/docs/build/toolchain
+https://www.fiber.world/docs/build/interactive-tutorials
+https://www.fiber.world/showcase
+https://talk.nervos.org/t/fiber-storybook-explaining-fiber-through-pico-s-airport-journey/10251
+https://talk.nervos.org/t/charge-as-you-go-running-fiber-network-inside-an-ev-charging-scenario-fiber-network/10293
+https://talk.nervos.org/t/fiber-chat-a-decentralized-social-demo-based-on-fiber-network/10166
+
+CKB documentation and community lessons linked by the organizers
+https://docs.nervos.org/docs/ckb-fundamentals/nervos-blockchain
+https://docs.nervos.org/docs/getting-started/how-ckb-works
+https://docs.nervos.org/docs/ai-agents/ai-resource
+https://website-sooty-chi-72.vercel.app/lessons
+https://github.com/truthixify/learn-ckb-in-45-minutes
+
+Workshops in the organizer's update, in order of appearance
+https://www.youtube.com/watch?v=-06aWaIQ04c
+https://www.youtube.com/watch?v=qteVuDGQbTc
+https://www.youtube.com/watch?v=e_rr0K62XxY
+https://www.youtube.com/watch?v=UeVrk3Q4Zg0
+
+Testnet faucet for CKBoost and event support group
+https://faucet.nervos.org/
+https://t.me/+FpFa74ubID4xNzg0
+
+Additional technical references for reviewing Fanfold's payment flow
+https://www.fiber.world/docs/concept/payments/hold-invoice
+https://www.fiber.world/docs/build/hold-invoice
+https://www.fiber.world/docs/build/verified-result-payment
+https://www.fiber.world/docs/api-reference/payments/invoice
+https://www.fiber.world/docs/api-reference/payments/payment
+https://www.fiber.world/docs/build/multi-hop-invoice
+https://www.fiber.world/docs/build/sdk/js
+https://www.fiber.world/docs/build/sdk/wasm-node
+https://github.com/nervosnetwork/fiber
+https://github.com/nervosnetwork/fiber/tree/v0.10.1

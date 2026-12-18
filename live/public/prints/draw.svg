@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <title>Drawing against the clock</title>
+  <defs>
+    <pattern id="paper" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" stroke="#97c2a9" stroke-width="2"/></pattern>
+    <g id="pencil">
+      <path d="M0 0 85-35H540v70H85Z" fill="#f8dfa1"/>
+      <path d="M0 0 31-13V13Z" fill="#191f3e"/>
+      <path d="M85-35h455V35H85q-25-11 0-23-25-12 0-24-25-12 0-23Z" fill="currentColor"/>
+      <path d="M85 12h455v23H85q-25-11 0-23" fill="#172346" opacity=".58"/>
+      <path d="M85-35h455v23H85q-25-12 0-23" fill="white" opacity=".25"/>
+    </g>
+  </defs>
+  <path fill="#f4f3d9" d="M0 0h640v360H0z"/><path fill="url(#paper)" d="M0 0h640v360H0z"/>
+  <g stroke="#1b3680" stroke-width="18" stroke-linecap="round">
+    <path d="M-15 115q40-39 141-55t11 18C-30 137 7 186 175 122s187-46 123 31C177 307 64 331 99 230c25-71 171-121 132-3S189 335 273 277"/>
+    <path stroke="#ee5037" d="M-6 320q138 29 297-102Q434 102 518 140"/>
+  </g>
+  <use href="#pencil" transform="translate(512 141) rotate(-79)" color="#ee5037"/>
+  <use href="#pencil" transform="translate(273 277) rotate(-36)" color="#2856df"/>
+  <use href="#pencil" transform="translate(337 326) rotate(-13)" color="#f4b51b"/>
+</svg>

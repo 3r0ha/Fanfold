@@ -1,0 +1,251 @@
+.bp-picker {
+  --bp-paper: var(--dn-paper, #fff);
+  --bp-text: var(--dn-ink, var(--ink));
+  --bp-line: var(--dn-line, var(--line));
+  --bp-dim: var(--dn-dim, var(--muted));
+  --bp-wash: var(--dn-wash, #f7f6fb);
+  --bp-corner: var(--dn-small, 10px);
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  color: var(--bp-text);
+  container: banner / inline-size;
+}
+.bp-picker strong {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+.bp-picker small {
+  display: block;
+  color: var(--bp-dim);
+  font-size: 12px;
+  font-weight: 475;
+  line-height: 1.45;
+}
+.bp-add,
+.bp-summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.bp-add {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px dashed color-mix(in srgb, var(--bp-text) 36%, transparent);
+  background: var(--bp-wash);
+  border-radius: var(--bp-corner);
+  text-align: left;
+}
+.bp-add span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.bp-add:hover:not(:disabled) {
+  border-color: currentColor;
+}
+.bp-thumb {
+  flex: none;
+  width: 60px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  background: repeating-conic-gradient(#d0cfd442 0 25%, #f5f4f64d 25% 50%) 0
+    0/12px 12px;
+  border: 1px solid var(--bp-line);
+  border-radius: min(var(--bp-corner), 6px);
+  overflow: hidden;
+}
+.bp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bp-summary {
+  gap: 5px;
+}
+.bp-summary strong {
+  margin-inline-start: 5px;
+}
+.bp-change,
+.bp-remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-weight: 580;
+  font-size: 13px;
+  min-height: 40px;
+  border-radius: var(--bp-corner);
+}
+.bp-change {
+  padding: 0 6px;
+  margin-left: auto;
+}
+.bp-remove {
+  width: 40px;
+}
+.bp-summary button:enabled:hover {
+  background: var(--bp-wash);
+}
+.bp-picker .bp-positions {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.bp-positions legend {
+  margin-bottom: 7px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 590;
+}
+.bp-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.bp-options label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  min-width: 0;
+}
+.bp-options label > span {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 570;
+  min-height: 68px;
+  padding: 7px 3px;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid var(--bp-line);
+  border-radius: var(--bp-corner);
+}
+.bp-options svg {
+  width: min(100%, 46px);
+  aspect-ratio: 16/9;
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: min(var(--bp-corner), 3px);
+}
+.bp-picker .bp-options label > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.bp-options input:checked + span {
+  background: var(--bp-text);
+  color: var(--bp-paper);
+  border-color: transparent;
+}
+.bp-options input:disabled + span {
+  cursor: default;
+  opacity: 0.65;
+}
+.bp-options input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.bp-options input:enabled:not(:checked):hover + span {
+  background: var(--bp-wash);
+}
+.bp-picker .bp-options input[type="radio"]:disabled {
+  cursor: default;
+}
+@container banner (max-width:290px) {
+  .bp-summary strong {
+    display: none;
+  }
+  .bp-add {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+@container banner (max-width:230px) {
+  .bp-change svg,
+  .bp-add svg:last-child {
+    display: none;
+  }
+  .bp-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The dialog is mounted outside the surrounding form and any viewer theme. */
+.fi-image-dialog[data-purpose="banner"] {
+  --fi-soft: #f7f6fb;
+  --fi-active: #efedff;
+  background: #fff;
+  overscroll-behavior: contain;
+}
+.fi-image-dialog[data-purpose="banner"] .fi-rights + p {
+  font-size: 13px;
+  margin-block: 7px 0;
+  color: var(--muted);
+}
+.fi-image-dialog[data-purpose="banner"] .fi-alert {
+  font-size: 13px;
+  color: #9f213c;
+}
+
+.bp-options[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.bp-options[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bp-options[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bp-guide {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.bp-guide strong,
+.bp-guide summary {
+  font-size: 13px;
+  font-weight: 610;
+}
+.bp-guide summary {
+  cursor: pointer;
+  line-height: 1.4;
+  padding-block: 9px;
+}
+.bp-guide summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bp-guide dl {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 7px;
+  font-size: 13px;
+  line-height: 1.47;
+}
+.bp-guide :is(dt, dd) {
+  margin: 0;
+}
+.bp-guide dt {
+  font-weight: 650;
+}
+.bp-guide dl > div {
+  border-inline-start: 2px solid var(--bp-line);
+  padding-inline-start: 10px;
+}

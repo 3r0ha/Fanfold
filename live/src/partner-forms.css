@@ -1,0 +1,336 @@
+.pf-form {
+  --dn-ink: var(--ink);
+  --dn-dim: #5b5867;
+  --dn-wash: #efedf6;
+  --dn-line: var(--line);
+  --dn-paper: white;
+  --dn-small: 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--ink);
+  padding-block: 10px 40px;
+  overflow-wrap: anywhere;
+  accent-color: var(--violet);
+  caret-color: var(--violet);
+  container: pf / inline-size;
+}
+.pf-form ::selection {
+  background: #dfd7ff;
+  color: var(--ink);
+}
+.pf-form :where(p, h2, h3, dl, dt, dd, fieldset, figure) {
+  margin: 0;
+}
+.pf-form .pf-hd {
+  display: grid;
+  gap: 8px;
+  max-width: 60ch;
+  margin-bottom: 30px;
+}
+.pf-form .pf-hd h2 {
+  margin: 0;
+  font-size: clamp(26px, 4cqi, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  font-weight: 730;
+}
+.pf-form .pf-hd p,
+.pf-form .pf-help,
+.pf-form .pf-field small,
+.pf-identity p {
+  font-size: 14px;
+  font-weight: 450;
+  color: var(--dn-dim);
+  line-height: 1.44;
+  margin: 0;
+}
+.pf-form .pf-help,
+.pf-form .pf-field small {
+  font-size: 13px;
+}
+.pf-form .pf-layout,
+.pf-form .dn-ad fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.pf-form .pf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(286px, 1fr);
+  gap: clamp(24px, 6cqi, 72px);
+  align-items: start;
+}
+.pf-edit,
+.pf-edit > section,
+.pf-review,
+.pf-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  align-content: start;
+  gap: 15px;
+}
+.pf-edit {
+  gap: 24px;
+}
+.pf-edit > * + * {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.pf-form :is(.pf-edit, .pf-review) h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  font-weight: 660;
+  line-height: 1.22;
+  margin: 0;
+}
+.pf-form .pf-field {
+  gap: 6px;
+  font-weight: 610;
+  font-size: 14px;
+  line-height: 1.32;
+}
+.pf-field :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #c6c4ce;
+  border-radius: 9px;
+  padding: 9px 11px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.42;
+  transition: border-color 0.16s;
+}
+.pf-field :is(input, textarea, select):hover {
+  border-color: var(--muted);
+}
+.pf-field :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+.pf-field :is(input, textarea)::placeholder {
+  color: #716f7a;
+  opacity: 1;
+}
+.pf-field textarea {
+  resize: vertical;
+}
+.pf-field input:is([type="number"], [type="datetime-local"]) {
+  font-variant-numeric: tabular-nums;
+}
+.pf-field :is(input, textarea):user-invalid,
+.pf-field input[aria-invalid="true"] {
+  border-color: #a32849;
+}
+.pf-form .pf-field input[aria-invalid="true"] + small {
+  color: #962142;
+}
+.pf-form .pf-check {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.pf-check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+}
+.pf-check + .pf-help {
+  margin-top: -14px;
+  margin-left: 27px;
+}
+.pf-pair,
+.pf-url {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  align-items: start;
+  gap: 15px;
+}
+.pf-url {
+  grid-template-columns: minmax(125px, 1fr) minmax(0, 2fr);
+}
+.pf-clips > .pf-help {
+  margin-top: -7px;
+  max-width: 56ch;
+}
+.pf-clip {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.pf-clip + .pf-clip {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.pf-clip-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: -4px;
+  gap: 2px;
+  font-size: 14px;
+}
+.pf-clip-tools strong {
+  margin-right: auto;
+}
+.pf-clips > .btn,
+.pf-clip-tools button {
+  min-height: 44px;
+  min-width: 44px;
+  justify-self: start;
+}
+.pf-clip-tools .pf-remove {
+  padding-inline: 7px;
+  font-weight: 560;
+  color: #962142;
+}
+.pf-clip-tools .pf-remove:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pf-clip-summary {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pf-clip-summary ol {
+  display: grid;
+  margin: 6px 0 0;
+  padding-left: 20px;
+  gap: 3px;
+}
+.pf-clip-summary li::marker {
+  color: var(--dn-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pf-review {
+  background: #f0eef8;
+  border-radius: 16px;
+  padding: clamp(16px, 2.4cqi, 26px);
+  align-self: start;
+  gap: 13px;
+  --dn-wash: #fff;
+}
+.pf-review > dl {
+  margin-block: 2px;
+  border-block: 1px solid #d6d2e3;
+  padding-block: 13px;
+  font-size: 14px;
+  display: grid;
+  gap: 9px;
+}
+.pf-review > dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.pf-review > dl dt {
+  color: var(--dn-dim);
+}
+.pf-review > dl dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-weight: 635;
+}
+.pf-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.pf-identity img {
+  width: 49px;
+  height: 49px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.pf-identity strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.pf-match {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  color: var(--dn-dim);
+}
+.pf-match strong {
+  color: var(--ink);
+}
+.pf-review > a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  font-weight: 620;
+  color: #4f35b9;
+  font-size: 14px;
+}
+.pf-review > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pf-review .dn-ad {
+  display: grid;
+  margin: 0;
+  gap: 8px;
+}
+.pf-review .dn-ad .dn-ad-switch {
+  background: #dfdbea;
+  padding: 3px;
+}
+.pf-review
+  .dn-ad
+  :is(.dn-ad-switch, .dn-ad-backdrops)
+  button[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+}
+.pf-review .dn-ad .ff-stage {
+  border-radius: var(--dn-small);
+}
+.pf-review .dn-ad figcaption,
+.pf-edit .dn-rules {
+  font-size: 13px;
+  color: var(--dn-dim);
+}
+.pf-form .pf-error,
+.pf-form .pf-warning {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 550;
+  color: #962142;
+}
+.pf-review > button.btn {
+  min-height: 46px;
+  margin-top: 3px;
+  font-size: 16px;
+  white-space: normal;
+}
+@container pf (max-width: 760px) {
+  .pf-form .pf-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+@container pf (max-width: 430px) {
+  .pf-url {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-form .pf-hd {
+    margin-bottom: 23px;
+  }
+}

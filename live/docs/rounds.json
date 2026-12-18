@@ -1,0 +1,110 @@
+[
+  {
+    "id": "3de70397-3402-492d-9dab-d2e23e26ac31",
+    "name": "Summit rush",
+    "mode": "sponsor",
+    "sponsor": "Alpine Demo",
+    "status": "paid",
+    "reason": "",
+    "amount": 1,
+    "goal": 1,
+    "trace": [
+      "Pick the next trick",
+      "Backflip",
+      "Did they land it?",
+      "Clean landing"
+    ],
+    "winMs": 6000,
+    "observedMs": 5752,
+    "receipts": [
+      {
+        "hash": "0xe3e6164c6d2af7abeac93d25a1ec60494614fd079d9eb77e0383c61559e9d92b",
+        "amount": 1,
+        "status": "paid",
+        "invoice": "Paid",
+        "payment": "Success"
+      }
+    ]
+  },
+  {
+    "id": "9e7dfccf-24a1-4b37-92c5-3e0aedc05c2a",
+    "name": "Local delivery check",
+    "mode": "sponsor",
+    "sponsor": "Fanfold test",
+    "status": "cancelled",
+    "reason": "The winning scene was visible for less than 75% of its duration.",
+    "amount": 1,
+    "goal": 1,
+    "trace": [
+      "Get ready",
+      "Delivery check"
+    ],
+    "winMs": 4000,
+    "observedMs": 0,
+    "receipts": [
+      {
+        "hash": "0x4938d11488fb65f20302257a847a5ee478350a5f1603f153c21603360231ce50",
+        "amount": 1,
+        "status": "cancelled",
+        "invoice": "Cancelled",
+        "payment": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "eb4eb729-19f3-47c3-9092-8f03bd8f06d4",
+    "name": "Local delivery check",
+    "mode": "crowd",
+    "sponsor": "",
+    "status": "cancelled",
+    "reason": "The host stopped the round.",
+    "amount": 1,
+    "goal": 2,
+    "trace": [
+      "Get ready"
+    ],
+    "winMs": null,
+    "observedMs": null,
+    "receipts": [
+      {
+        "hash": "0x9cbd165362cf40e6a4ed31342df33cf00cd0c91425bcac871c640c7dfe76b51c",
+        "amount": 1,
+        "status": "cancelled",
+        "invoice": "Cancelled",
+        "payment": "Failed"
+      },
+      {
+        "hash": "0xc9c23abe8fab3d4c89f7c1ef215ebd887fe6e78230bce4a060fb9f3820cd4f8b",
+        "amount": 1,
+        "status": "cancelled",
+        "invoice": "Cancelled",
+        "payment": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "04ec314d-531c-4356-9981-bd3e2cebe059",
+    "name": "Local delivery check",
+    "mode": "sponsor",
+    "sponsor": "Fanfold test",
+    "status": "paid",
+    "reason": "",
+    "amount": 1,
+    "goal": 1,
+    "trace": [
+      "Get ready",
+      "Delivery check"
+    ],
+    "winMs": 4000,
+    "observedMs": 3734,
+    "receipts": [
+      {
+        "hash": "0xb02633203a76c8c639f7a0873f2bcdd89fa8b3d97c56d967ed64d62f6244c7df",
+        "amount": 1,
+        "status": "paid",
+        "invoice": "Paid",
+        "payment": "Success"
+      }
+    ]
+  }
+]

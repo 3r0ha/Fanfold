@@ -1,0 +1,203 @@
+.fp-proof {
+  container: proof / inline-size;
+  color: var(--ink);
+  text-align: left;
+}
+.fp-proof :where(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+.fp-proof h1 {
+  font-size: clamp(2rem, 5cqi, 3.25rem);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  font-weight: 740;
+  text-wrap: balance;
+}
+.fp-proof header p {
+  margin-top: 12px;
+  max-width: 70ch;
+  font-size: clamp(1rem, 1.74cqi, 1.18rem);
+  line-height: 1.45;
+}
+.fp-runs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 5cqi, 60px);
+  margin: 26px 0 16px;
+}
+.fp-runs > section {
+  --result: #462eab;
+  border-block: 1px solid #d5d4da;
+  padding: 14px 0 2px;
+  min-width: 0;
+}
+.fp-runs > [data-result="cancelled"] {
+  --result: #962247;
+}
+.fp-proof h2,
+.fp-proof dl div,
+.fp-proof summary,
+.fp-links,
+.fp-links a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.fp-proof h2,
+.fp-proof dl div,
+.fp-proof summary {
+  justify-content: space-between;
+}
+.fp-proof h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.6rem, 3cqi, 2rem);
+  line-height: 1.2;
+  color: var(--result);
+  letter-spacing: -0.035em;
+}
+.fp-proof h2 span {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 570;
+  letter-spacing: normal;
+}
+.fp-proof .sc-readings {
+  gap: 8px;
+}
+.fp-proof dl {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed #c0bbcd;
+  line-height: 1.65;
+}
+.fp-proof dd b {
+  color: var(--result);
+}
+.fp-proof summary,
+.fp-links a {
+  color: #5033bb;
+  font-weight: 640;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 0.95rem;
+  text-underline-offset: 4px;
+}
+.fp-proof summary::before {
+  content: "+";
+  font-size: 1.2rem;
+}
+.fp-proof details[open] summary::before {
+  content: "−";
+}
+.fp-proof summary code {
+  margin-left: auto;
+}
+.fp-proof summary:hover,
+.fp-links a:hover {
+  text-decoration: underline;
+}
+.fp-proof code {
+  font-size: 0.88rem;
+  font-weight: 500;
+  user-select: all;
+}
+.fp-proof time,
+.fp-note {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fp-proof time {
+  display: block;
+  margin: 4px 0 12px;
+}
+.fp-links {
+  gap: 0 24px;
+}
+.fp-links a {
+  gap: 6px;
+}
+@container proof (max-width: 700px) {
+  .fp-runs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fp-runs > section + section {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+.fp-testnet,
+.fp-devnet {
+  margin-top: 30px;
+}
+.fp-testnet > h2,
+.fp-devnet > h2 {
+  --result: var(--ink);
+  justify-content: flex-start;
+}
+.fp-testnet > p,
+.fp-devnet > p {
+  max-width: 70ch;
+  line-height: 1.5;
+}
+.fp-table {
+  overflow-x: auto;
+  margin: 16px 0 6px;
+  border-block: 1px solid #d5d4da;
+}
+.fp-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.fp-table :where(th, td) {
+  padding: 10px 14px 10px 0;
+  text-align: left;
+}
+.fp-table th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.fp-table tbody tr {
+  border-top: 1px dashed #c0bbcd;
+}
+.fp-table tr[data-result="settle"] b {
+  color: #462eab;
+}
+.fp-table tr[data-result="cancel"] b {
+  color: #962247;
+}
+@container proof (max-width: 620px) {
+  .fp-table {
+    overflow: visible;
+  }
+  .fp-table thead {
+    display: none;
+  }
+  .fp-table :where(table, tbody, tr, td) {
+    display: block;
+  }
+  .fp-table tbody tr {
+    padding: 10px 0;
+  }
+  .fp-table td {
+    padding: 2px 0;
+    white-space: normal;
+  }
+  .fp-table td::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 6.5em;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .fp-table td:first-child {
+    font-weight: 600;
+  }
+  .fp-table td:first-child::before {
+    content: none;
+  }
+}

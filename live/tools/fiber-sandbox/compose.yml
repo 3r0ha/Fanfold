@@ -1,0 +1,40 @@
+name: fanfold-fiber-sandbox
+services:
+  nodes:
+    build:
+      context: ../../..
+      dockerfile: live/tools/fiber-sandbox/Dockerfile
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    network_mode: none
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777
+    volumes:
+      - state:/state
+      - receiver:/run/fiber
+    cpus: 2
+    mem_limit: 3g
+    pids_limit: 384
+    environment:
+      TOKIO_WORKER_THREADS: "2"
+      RAYON_NUM_THREADS: "2"
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python3", "sandbox.py", "check"]
+      interval: 20s
+      timeout: 12s
+      retries: 3
+      start_period: 180s
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  state:
+  receiver:

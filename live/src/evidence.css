@@ -1,0 +1,119 @@
+.ff-proof {
+  background: #e5e0fa;
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  color: #514960;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ff-proof summary {
+  border-top: 1px solid #c6bee5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding-block: 10px;
+  color: var(--w-ink);
+  font-weight: 630;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.ff-proof > summary {
+  font-size: clamp(17px, 1.45vw, 22px);
+  padding-block: 20px;
+}
+.ff-proof summary::-webkit-details-marker {
+  display: none;
+}
+.ff-proof[open] {
+  padding-bottom: 20px;
+}
+.ff-proof[open] > summary svg,
+.ff-proof details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.ff-proof p {
+  max-width: 80ch;
+  text-wrap: pretty;
+}
+.ff-proof p + p {
+  margin-top: 12px;
+}
+.ff-proof-runs {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8%;
+  margin-bottom: 22px;
+}
+.ff-proof-runs h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+  line-height: 1.1;
+  color: var(--w-ink);
+}
+.ff-proof-slip {
+  background: #fcfbf3;
+  padding: 8px clamp(14px, 2.2vw, 34px) 2px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ff-proof-slip table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.ff-proof-slip :is(td, th) {
+  padding: 4px 0;
+  color: var(--w-ink);
+  font-weight: 600;
+}
+.ff-proof-slip thead th {
+  border-bottom: 1px dashed #b5aac3;
+  padding-block: 8px;
+}
+.ff-proof-slip th:first-child {
+  text-align: left;
+  color: #514960;
+  font-weight: 480;
+}
+.ff-proof-browser {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #c6bee5;
+}
+.ff-proof details > code {
+  display: block;
+  font-size: 13px;
+  margin: 3px 0 10px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.ff-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 640;
+  color: #4b2dc0;
+}
+.ff-proof a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ff-proof summary:hover {
+  color: #4b2dc0;
+}
+@media (max-width: 740px) {
+  .ff-proof-runs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .ff-proof-slip {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}

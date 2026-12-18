@@ -1,0 +1,135 @@
+.ff-video-edit {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.ff-video-edit > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.ff-video-edit > summary::-webkit-details-marker {
+  display: none;
+}
+.ff-video-edit > summary span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  font-weight: 500;
+}
+.ff-video-edit[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ff-video-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 8px;
+}
+.ff-video-fields .btn {
+  min-height: 32px;
+  font-size: 13px;
+}
+.ff-video-fields .fi-row input {
+  font-variant-numeric: tabular-nums;
+}
+.ff-video-fields a {
+  color: var(--violet);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.ff-film-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.ff-film-check input {
+  accent-color: var(--violet);
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.ff-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+}
+.ff-film-output {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+}
+.ff-film-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 6px;
+}
+.ff-film .ff-film-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  font: 600 13px/1.35 var(--font);
+  color: var(--violet);
+}
+.ff-film .ff-film-play:hover,
+.ff-film-bar a:hover {
+  text-decoration: underline;
+}
+.ff-film-bar span {
+  font: 500 12px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-left: auto;
+}
+.ff-film-bar a {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 32px;
+  color: var(--muted);
+}
+.ff-film .ff-film-hint,
+.ff-film-hint {
+  margin: 0;
+  font: 450 12px/1.45 var(--font);
+  color: var(--muted);
+}
+.ff-film-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  min-height: 200px;
+  background: #171520;
+  color: white;
+  text-align: center;
+  font-size: 13px;
+}
+.ff-film-output .ff-film-frame {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.ff-film-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

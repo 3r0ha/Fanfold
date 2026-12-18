@@ -1,0 +1,59 @@
+name: fanfold-pudge-nodes
+x-node: &node
+  image: fanfold-pudge-fnn:0.10.1
+  pull_policy: never
+  platform: linux/amd64
+  init: true
+  read_only: true
+  user: "1000:1000"
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  restart: unless-stopped
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+  environment:
+    RUST_LOG: warn
+    TOKIO_WORKER_THREADS: "2"
+    RAYON_NUM_THREADS: "2"
+  cpus: 1
+  mem_limit: 1152m
+  pids_limit: 192
+  stop_grace_period: 60s
+  healthcheck:
+    test: ["CMD", "python3", "/app/pilot.py", "health"]
+    interval: 20s
+    timeout: 12s
+    start_period: 180s
+    retries: 4
+  logging:
+    driver: local
+    options: {max-size: "3m", max-file: "2"}
+services:
+  payer:
+    <<: *node
+    build:
+      context: .
+      args:
+        FNN_SOURCE: "${FANFOLD_FNN_SOURCE:-upstream}"
+    volumes:
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/payer/state"
+        target: /state
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/payer/passphrase"
+        target: /run/secrets/passphrase
+        read_only: true
+        bind: {create_host_path: false}
+  receiver:
+    <<: *node
+    volumes:
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/receiver/state"
+        target: /state
+        bind: {create_host_path: false}
+      - type: bind
+        source: "${FANFOLD_PUDGE_ROOT:?Set an absolute Pudge data directory}/receiver/passphrase"
+        target: /run/secrets/passphrase
+        read_only: true
+        bind: {create_host_path: false}

@@ -1,0 +1,31 @@
+.dn-listen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.dn-listen button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--dn-wash);
+  color: var(--dn-ink);
+  border-radius: var(--dn-small);
+  padding: 8px 12px;
+  font-size: 0.94em;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dn-listen svg {
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.dn-listen button:hover {
+  background: var(--dn-ink);
+  color: var(--dn-paper);
+}
+.dn-source .dn-clip-info {
+  font-variant-numeric: tabular-nums;
+}

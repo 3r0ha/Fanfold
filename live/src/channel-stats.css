@@ -1,0 +1,322 @@
+.cs-panel {
+  --cs-muted: #5b5867;
+  color: var(--ink);
+  padding-block: clamp(20px, 4vw, 46px) 12px;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 80px;
+  container: cs / inline-size;
+}
+.cs-panel ::selection {
+  background: #dfd7ff;
+  color: var(--ink);
+}
+.cs-panel :is(h1, h2, h3, p, dl, dd) {
+  margin: 0;
+}
+.cs-panel h1 {
+  font-size: clamp(28px, 4cqi, 40px);
+  font-weight: 730;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+.cs-panel :is(h2, h3) {
+  font-weight: 660;
+  font-size: 20px;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.cs-panel p {
+  max-width: 68ch;
+  line-height: 1.5;
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+.cs-panel > p {
+  margin-top: 10px;
+}
+.cs-panel svg {
+  vertical-align: -0.15em;
+}
+.cs-panel p[role="status"] {
+  color: var(--ink);
+}
+.cs-panel p[role="alert"] {
+  color: #a32849;
+}
+.cs-panel a {
+  color: var(--violet);
+  font-weight: 570;
+  text-underline-offset: 3px;
+}
+.cs-panel a:hover {
+  text-decoration: underline;
+}
+.cs-panel .btn {
+  min-height: 44px;
+  white-space: normal;
+  padding-block: 7px;
+}
+.cs-heading,
+.cs-heading a,
+.cs-csv,
+.cs-choices,
+.cs-profile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cs-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.cs-heading a,
+.cs-csv,
+.cs-choices button {
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.cs-csv {
+  margin-top: 20px;
+  color: #5034bb;
+}
+.cs-csv:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cs-csv[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.cs-choices {
+  flex-wrap: wrap;
+  min-width: 0;
+  margin: 16px 0 0;
+  border: 0;
+  padding: 0;
+  gap: 16px;
+}
+.cs-choices button {
+  border-bottom: 2px solid transparent;
+  color: var(--cs-muted);
+}
+.cs-choices button[aria-pressed="true"] {
+  border-color: var(--violet);
+  color: var(--ink);
+}
+.cs-source .cs-profile {
+  justify-self: start;
+  max-width: 100%;
+  margin-block: 9px;
+}
+.cs-source .cs-profile svg,
+.cs-csv svg {
+  flex: none;
+}
+.cs-panel .cs-permission {
+  padding: clamp(16px, 2.8cqi, 26px);
+  gap: 16px;
+  background: #efedf6;
+  border-radius: 14px;
+  justify-items: start;
+}
+.cs-permission a {
+  text-decoration: underline;
+}
+.cs-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.cs-panel .cs-links {
+  gap: 0 18px;
+  font-size: 13px;
+}
+.cs-source p + p {
+  margin-top: 4px;
+}
+
+.cs-row {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px clamp(20px, 5cqi, 56px);
+  margin-top: clamp(18px, 3cqi, 30px);
+  padding-top: clamp(18px, 3cqi, 30px);
+  border-top: 1px solid var(--line);
+}
+.cs-source,
+.cs-tools,
+.cs-permission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+}
+.cs-source {
+  gap: 6px;
+}
+.cs-links,
+.cs-error,
+.cs-metrics {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cs-error {
+  margin-top: 12px;
+}
+.cs-links {
+  font-size: 14px;
+}
+.cs-metrics {
+  gap: 14px 30px;
+  align-items: flex-start;
+}
+.cs-metrics dt {
+  color: var(--cs-muted);
+  font-size: 14px;
+}
+.cs-metrics dd {
+  margin-top: 3px;
+  font-weight: 640;
+}
+.cs-tables {
+  display: grid;
+  gap: 18px 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+  align-items: start;
+  margin-block: 10px;
+}
+.cs-tables table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.cs-tables caption {
+  font-size: 16px;
+  font-weight: 640;
+  text-align: left;
+  margin-bottom: 6px;
+}
+.cs-tables :is(td, th) {
+  padding: 7px 3px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.cs-tables th {
+  color: var(--cs-muted);
+  font-weight: 550;
+}
+.cs-tables :is(td, th):last-child {
+  text-align: right;
+}
+.cs-panel :is(td, dd, time) {
+  font-variant-numeric: tabular-nums;
+}
+.cs-consent summary,
+.cs-delete {
+  min-height: 44px;
+  padding-block: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  color: var(--violet);
+}
+.cs-consent summary:hover,
+.cs-delete:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cs-delete {
+  color: #a32849;
+  justify-self: start;
+}
+.cs-permission label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 68ch;
+}
+.cs-permission input {
+  flex: none;
+  margin: 1px 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--violet);
+}
+.cs-samples > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-block: 8px;
+  font-size: 14px;
+}
+.cs-samples dt {
+  min-width: 9rem;
+}
+.cs-breakdown {
+  max-height: 23rem;
+  overflow: auto;
+}
+.cs-breakdown table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 14px;
+}
+.cs-breakdown :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 2px;
+  text-align: start;
+  font-weight: 500;
+}
+.cs-breakdown thead th {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  font-weight: 620;
+}
+.cs-breakdown th:first-child {
+  width: min(45%, 9rem);
+}
+.cs-breakdown thead th:last-child {
+  text-align: end;
+}
+.cs-breakdown td div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(55%, 10ch);
+  gap: 8px;
+  align-items: center;
+  text-align: end;
+}
+.cs-breakdown td div > span {
+  background: var(--line);
+}
+.cs-breakdown span span {
+  display: block;
+  height: 6px;
+  background: var(--violet);
+}
+@container cs (width < 680px) {
+  .cs-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .cs-permission button {
+    width: 100%;
+  }
+  .cs-tools:empty {
+    display: none;
+  }
+  .cs-metrics {
+    margin-top: 10px;
+  }
+}

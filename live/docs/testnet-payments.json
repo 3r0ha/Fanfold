@@ -1,0 +1,73 @@
+{
+  "network": "CKB Testnet (Pudge), public Fiber network",
+  "recorded": "2026-12-17",
+  "fnn": "0.10.1",
+  "receiver": {
+    "role": "Fanfold pilot receiver on the hosted server",
+    "pubkey": "029f952f8d1e192cda71ffaa04ed5564bd877a7869c66fac4b8047540db0c930b2",
+    "channel": {
+      "peer": "bracer (0291a6576bd5a94bd74b27080a48340875338fff9f6d6361fe6b8db8d0d1912fcc)",
+      "public": true,
+      "fundingTx": "0x94e2104cb6ad82d223b588ef9ea609310b1f136759465cebb142f765e848c53f",
+      "explorer": "https://pudge.explorer.nervos.org/transaction/0x94e2104cb6ad82d223b588ef9ea609310b1f136759465cebb142f765e848c53f"
+    }
+  },
+  "sender": {
+    "role": "Separate sponsor node on another computer, standing in for a visitor's own node",
+    "pubkey": "02d800277a73c41f42ef32733e81ef606b7389b47d5ecba55e57a5c87b033ca8a0",
+    "channel": {
+      "peer": "bottle (02b6d4e3ab86a2ca2fad6fae0ecb2e1e559e0b911939872a90abdda6d20302be71)",
+      "public": true,
+      "fundingTx": "0xc2837bc6e6b9266057a565010ca9b6848339e7b05b2be1701ebb28ac348d3966",
+      "explorer": "https://pudge.explorer.nervos.org/transaction/0xc2837bc6e6b9266057a565010ca9b6848339e7b05b2be1701ebb28ac348d3966"
+    }
+  },
+  "route": "sender -> bottle -> bracer -> receiver. Both relays are public Fiber testnet nodes. The fee equals two 0.1% hops.",
+  "payments": [
+    {
+      "label": "RPC check before the app",
+      "paymentHash": "0xbcdf19b6ac7fb364f5eed952f024c37734e820c8c6f676b0d42f18c8b4e819f3",
+      "testCkb": 1,
+      "decision": "settle",
+      "created": "2026-12-17",
+      "receiverInvoice": "Paid",
+      "senderPayment": "Success",
+      "senderFeeShannons": 200100
+    },
+    {
+      "label": "Live site sample deal, browser test",
+      "paymentHash": "0x455e9a856906f0a1f0f80c9ee60d9da7ca0a0950ab4ffb7c9292a5c1e3f82a39",
+      "testCkb": 6,
+      "decision": "settle",
+      "created": "2026-12-17T17:11:30Z",
+      "receiverInvoice": "Paid",
+      "senderPayment": "Success",
+      "senderFeeShannons": 1200600
+    },
+    {
+      "label": "Live site sample deal, filmed, checks pass",
+      "paymentHash": "0x69258cde47b314c50576b489c118d27a007765209a57bcdeef03f7f4c5ca2b64",
+      "testCkb": 6,
+      "decision": "settle",
+      "created": "2026-12-17T17:19:07Z",
+      "receiverInvoice": "Paid",
+      "senderPayment": "Success",
+      "senderFeeShannons": 1200600
+    },
+    {
+      "label": "Live site sample deal, filmed, banner missing",
+      "paymentHash": "0xa6b0b58e7a0ffbb76846afb41a4b5ef483808ba935c9883d7e8adfdd0b6719d2",
+      "testCkb": 6,
+      "decision": "cancel",
+      "created": "2026-12-17T17:19:19Z",
+      "receiverInvoice": "Cancelled",
+      "senderPayment": "Failed",
+      "senderFeeShannons": 0
+    }
+  ],
+  "limits": [
+    "Playback in the sample deal is simulated. The visitor chooses whether the checks pass.",
+    "Settled test CKB stay on the pilot receiver. No creator wallet receives them.",
+    "Fanfold keeps the preimage. The visitor's node can verify Success or Failed for the same hash."
+  ]
+}

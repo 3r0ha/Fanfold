@@ -1,0 +1,276 @@
+.mk-editor {
+  --mk-muted: #595662;
+  font-variant-numeric: tabular-nums;
+}
+.mk-editor ::selection {
+  background: #e0d9fc;
+  color: var(--ink);
+}
+.mk-editor .pm-heading h1 {
+  letter-spacing: -0.04em;
+}
+.mk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: start;
+}
+.mk-layout aside {
+  grid-column: 2;
+  grid-row: 1;
+  padding-top: 6px;
+  line-height: 1.48;
+}
+.mk-layout aside h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+}
+.mk-layout aside p {
+  margin: 12px 0;
+  color: var(--mk-muted);
+  font-size: 14px;
+}
+.mk-editor .pm-actions .pm-link {
+  min-height: 44px;
+}
+.mk-warning {
+  color: #9e2647;
+}
+.mk-layout fieldset {
+  margin: 20px 0 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.mk-layout legend {
+  padding: 0 0 8px;
+  font-weight: 630;
+}
+.mk-layout label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 0;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.mk-layout label strong {
+  margin-inline-start: auto;
+}
+.mk-layout input {
+  flex: none;
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--violet);
+}
+.mk-layout label:hover {
+  color: var(--violet);
+}
+.mk-sheet {
+  grid-column: 1;
+  grid-row: 1;
+  padding: clamp(20px, 4vw, 44px);
+  background: white;
+  border: 1px solid var(--line);
+  line-height: 1.45;
+  min-width: 0;
+}
+.mk-sheet :is(h2, h3, p, dd, dl, ul) {
+  margin: 0;
+}
+.mk-sheet header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mk-sheet header div {
+  min-width: 0;
+}
+.mk-sheet img {
+  border-radius: 14px;
+  object-fit: cover;
+}
+.mk-sheet h2 {
+  font-size: clamp(1.7rem, 3.8vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.mk-sheet header p {
+  margin-block: 5px 2px;
+}
+.mk-sheet a {
+  color: #5237c4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 560;
+  font-size: 0.94em;
+}
+.mk-sheet a:hover {
+  color: var(--ink);
+}
+.mk-sheet .mk-pitch {
+  font-size: 1.16em;
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+.mk-sheet :is(section, footer) {
+  margin-top: 1.55em;
+  padding-top: 1.05em;
+  border-top: 1px solid var(--line);
+}
+.mk-sheet h3 {
+  font-size: 1.24em;
+  letter-spacing: -0.02em;
+  break-after: avoid;
+}
+.mk-sheet section > :not(:first-child) {
+  margin-top: 0.55em;
+}
+.mk-sheet .mk-small {
+  font-size: 0.92em;
+  color: var(--mk-muted);
+}
+.mk-sheet ul {
+  padding-inline-start: 1.25em;
+}
+.mk-line {
+  display: grid;
+  grid-template-columns: minmax(7em, 32%) 1fr;
+  gap: 12px;
+}
+.mk-sheet dt {
+  color: var(--mk-muted);
+}
+.mk-sheet dl > div {
+  padding-block: 3px;
+}
+.mk-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mk-sheet :is(th, td) {
+  text-align: left;
+  padding: 6px 6px 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mk-sheet :is(th, td):last-child {
+  text-align: right;
+  padding-right: 0;
+}
+.mk-sheet tbody th {
+  font-weight: 550;
+}
+.mk-sheet thead th {
+  font-size: 0.92em;
+  color: var(--mk-muted);
+  font-weight: 600;
+}
+.mk-sheet .mk-pair,
+.mk-sheet footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.mk-sheet footer {
+  font-size: 0.94em;
+  color: var(--mk-muted);
+  flex-wrap: wrap;
+}
+@media screen and (max-width: 780px) {
+  .mk-layout {
+    display: block;
+  }
+  .mk-layout aside {
+    margin-bottom: 20px;
+  }
+  .mk-layout aside p {
+    max-width: 62ch;
+  }
+}
+@media screen and (max-width: 780px) and (min-height: 620px) {
+  .mk-editor .pm-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 8px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .mk-editor :is(a, button, input) {
+    scroll-margin-top: 124px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .mk-sheet {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .mk-sheet img {
+    width: 48px;
+    height: 48px;
+  }
+  .mk-sheet header {
+    align-items: start;
+    gap: 12px;
+  }
+  .mk-editor .pm-heading {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mk-editor .pm-heading .pm-actions {
+    gap: 8px 14px;
+  }
+  .mk-sheet table {
+    table-layout: fixed;
+  }
+  .mk-line {
+    grid-template-columns: 32% 1fr;
+  }
+}
+@media print {
+  .mk-editor aside,
+  .mk-editor .pm-heading,
+  .mk-warning,
+  .mk-editor:not([data-print-report]) .mk-imported,
+  body:has(.mk-sheet) > :not(#root),
+  #root:has(.mk-sheet) > :not(.pm-market),
+  .pm-market:has(.mk-sheet) > :not(.mk-editor) {
+    display: none !important;
+  }
+  body:has(.mk-sheet),
+  #root:has(.mk-sheet),
+  .pm-market:has(.mk-sheet),
+  .mk-layout,
+  .mk-sheet {
+    display: block;
+    background: white;
+    margin: 0;
+    padding: 0;
+    border: none;
+    width: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .mk-sheet {
+    font-size: 10pt;
+    color: #161420;
+  }
+  .mk-sheet h2 {
+    font-size: 23pt;
+  }
+  .mk-sheet :is(section, footer) {
+    margin-top: 11pt;
+    padding-top: 7pt;
+  }
+  .mk-sheet :is(header, p, tr, dl > div, li, footer) {
+    break-inside: avoid;
+  }
+  .mk-sheet .mk-imported strong {
+    break-after: avoid;
+  }
+}

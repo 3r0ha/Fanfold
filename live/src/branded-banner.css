@@ -1,0 +1,81 @@
+.bb-launch,
+.bb-editor,
+.bb-editor > fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 14px;
+}
+.bb-launch {
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.bb-editor fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bb-editor canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  outline: 1px solid #1b192422;
+}
+.bb-launch .bb-error,
+.bb-editor .bb-error,
+.bb-editor .pf-field small.bb-error {
+  color: #96263f;
+  font-size: 14px;
+}
+.bb-actions,
+.bb-colors > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bb-actions .btn {
+  min-height: 44px;
+  white-space: normal;
+}
+.bb-colors legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 610;
+}
+.bb-colors > div {
+  gap: 0;
+  margin: 3px 0 -4px -5px;
+}
+.bb-colors label,
+.bb-colors span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+.bb-colors span {
+  width: 33px;
+  height: 33px;
+  border: 1px solid #1b192433;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.bb-colors input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.bb-colors label:hover span,
+.bb-colors input:checked + span {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.bb-colors input:focus-visible + span {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}

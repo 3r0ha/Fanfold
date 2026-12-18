@@ -1,0 +1,23 @@
+# Use with compose.yml behind a same-origin HTTPS reverse proxy.
+services:
+  web:
+    environment:
+      FANFOLD_ORIGIN: "${FANFOLD_PUBLIC_ORIGIN:?Set a public HTTPS origin}"
+      FANFOLD_PAYMENTS: "off"
+    cpus: 1.15
+    mem_limit: 640m
+    pids_limit: 128
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+  db:
+    cpus: 0.65
+    mem_limit: 448m
+    pids_limit: 120
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

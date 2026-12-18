@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Wheel of improv prompts</title>
+  <defs>
+    <g id="petal">
+      <path d="M0 0v-192A192 192 0 0 1 73.48-177.39Z" fill="#fa6657"/>
+      <path d="M0 0v-192A192 192 0 0 1 73.48-177.39Z" fill="#e8a7f3" transform="rotate(22.5)"/>
+      <circle cx="0" cy="-204" r="5" fill="#fff1d2"/><circle cx="0" cy="-204" r="5" fill="#fff1d2" transform="rotate(22.5)"/>
+    </g>
+    <g id="pair"><use href="#petal"/><use href="#petal" transform="rotate(45)"/></g>
+    <g id="half"><use href="#pair"/><use href="#pair" transform="rotate(90)"/></g>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.8" fill="#351936"/></pattern>
+  </defs>
+  <path fill="#ffbc83" d="M0 0h640v360H0z"/>
+  <path fill="#fa6657" d="M0 20 300 214 0 110zm0 340 350-163L127 360zm640-60L328 200l312-18zM514 0h126L365 163z"/>
+  <path fill="url(#dots)" d="M0 110 327 216 0 197zm640 250H484L301 189zM640 0v70L374 151zM0 321l206-81L0 356z"/>
+  <g transform="translate(292 204) rotate(-13)">
+    <circle r="226" fill="#fff1d2"/><circle r="218" fill="#30172e"/>
+    <use href="#half"/><use href="#half" transform="rotate(180)"/>
+    <circle r="128" fill="none" stroke="#351936" stroke-width="2"/>
+    <circle r="74" fill="#30172e"/>
+    <circle r="55" fill="#fff1d2"/><path fill="#30172e" d="M0-52C4-15 15-4 52 0 15 4 4 15 0 52-4 15-15 4-52 0-15-4-4-15 0-52Z"/>
+  </g>
+  <path d="m430 127 85-109a43 43 0 1 1 41 68z" fill="#30172e" stroke="#fff1d2" stroke-width="6"/>
+  <circle cx="547" cy="44" r="16" fill="#ffbc83"/>
+</svg>
